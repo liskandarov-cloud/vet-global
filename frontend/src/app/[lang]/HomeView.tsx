@@ -10,6 +10,7 @@ import { api } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 import { Category, Product } from '@/lib/types';
 import { ProductCard } from '@/components/ProductCard';
+import { pickVariety } from '@/lib/home-picks';
 import { formatMoney } from '@/lib/utils';
 
 const HERO = 'https://images.unsplash.com/photo-1559056749-afb9dc6647ba?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000';
@@ -25,6 +26,7 @@ export interface Post { id: string; title: string; titleUz?: string | null; slug
 export interface HomeData {
   categories: Category[];
   promos: Product[];
+  fresh: Product[];
   sellers: Seller[];
   posts: Post[];
   stats: { products: number; sellers: number; brands: number };
@@ -37,6 +39,7 @@ export default function HomeView({ initial }: { initial?: HomeData }) {
   const { t, tt, lang } = useI18n();
   const [categories, setCategories] = useState<Category[]>(initial?.categories ?? []);
   const [promos, setPromos] = useState<Product[]>(initial?.promos ?? []);
+  const [fresh, setFresh] = useState<Product[]>(initial?.fresh ?? []);
   const [sellers, setSellers] = useState<Seller[]>(initial?.sellers ?? []);
   const [posts, setPosts] = useState<Post[]>(initial?.posts ?? []);
   const [stats, setStats] = useState(initial?.stats ?? { products: 0, sellers: 0, brands: 0 });
@@ -47,6 +50,7 @@ export default function HomeView({ initial }: { initial?: HomeData }) {
     // Подборка по настоящим скидкам, а не по пометке isPromotion в карточке:
     // тот флаг продавец ставит вручную и со скидкой он не связан.
     api.get('/products', { params: { discounted: true, limit: 4 } }).then((r) => setPromos(r.data.products)).catch(() => {});
+    api.get('/products', { params: { priceMin: 1, limit: 100 } }).then((r) => setFresh(pickVariety(r.data.products, 8))).catch(() => {});
     api.get('/sellers', { params: { verifiedOnly: true } }).then((r) => setSellers(r.data.slice(0, 3))).catch(() => {});
     api.get('/blog', { params: { limit: 3 } }).then((r) => setPosts(r.data.posts)).catch(() => {});
     // Реальные счётчики для hero.
@@ -170,6 +174,27 @@ export default function HomeView({ initial }: { initial?: HomeData }) {
               ))}
             </div>
           </div>
+        </section>
+      )}
+
+      {/* ── New arrivals ── */}
+      {fresh.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 py-16">
+          <div className="mb-8 flex items-end justify-between">
+            <div>
+              <span className="eyebrow"><Package size={14} /> {tt('Новинки', 'Yangi')}</span>
+              <h2 className="section-title mt-3">{tt('Новые поступления', 'Yangi tushumlar')}</h2>
+            </div>
+            <Link href="/catalog" className="btn-ghost hidden sm:inline-flex">{tt('Весь каталог', 'Butun katalog')} <ArrowRight size={16} /></Link>
+          </div>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {fresh.map((p, i) => (
+              <div key={p.id} className="animate-up" style={{ animationDelay: `${i * 0.04}s` }}>
+                <ProductCard product={p} />
+              </div>
+            ))}
+          </div>
+          <Link href="/catalog" className="btn-ghost mt-6 sm:hidden">{tt('Весь каталог', 'Butun katalog')} <ArrowRight size={16} /></Link>
         </section>
       )}
 
