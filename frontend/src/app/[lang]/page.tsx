@@ -1,5 +1,6 @@
 import { serverFetch } from '@/lib/server-api';
 import type { Category, Product } from '@/lib/types';
+import { pickVariety } from '@/lib/home-picks';
 import HomeView, { type HomeData, type Post, type Seller } from './HomeView';
 
 // Серверная обёртка главной: те же запросы, что делала страница в браузере,
@@ -7,7 +8,7 @@ import HomeView, { type HomeData, type Post, type Seller } from './HomeView';
 // посетителя. Без категорий считаем, что API не ответил, — тогда страница
 // запросит данные сама.
 export default async function HomePage() {
-  const [categories, promos, verified, posts, all, sellers, brands] = await Promise.all([
+  const [categories, promos, verified, posts, all, sellers, brands, latest] = await Promise.all([
     serverFetch<Category[]>('/categories'),
     serverFetch<{ products: Product[] }>('/products?discounted=true&limit=4'),
     serverFetch<Seller[]>('/sellers?verifiedOnly=true'),
@@ -15,11 +16,13 @@ export default async function HomePage() {
     serverFetch<{ total: number }>('/products?limit=1'),
     serverFetch<Seller[]>('/sellers'),
     serverFetch<unknown[]>('/brands'),
+    serverFetch<{ products: Product[] }>('/products?priceMin=1&limit=100'),
   ]);
   const initial: HomeData | undefined = Array.isArray(categories)
     ? {
         categories,
         promos: promos?.products ?? [],
+        fresh: pickVariety(latest?.products ?? [], 8),
         sellers: (Array.isArray(verified) ? verified : []).slice(0, 3),
         posts: posts?.posts ?? [],
         stats: {
