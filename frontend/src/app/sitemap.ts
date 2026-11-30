@@ -4,7 +4,7 @@ import { serverFetch, SITE_URL } from '@/lib/server-api';
 export const revalidate = 3600; // обновлять карту сайта раз в час
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes = ['', '/catalog', '/promotions', '/suppliers', '/brands', '/rfq', '/blog', '/consult', '/financing', '/legal/terms', '/legal/privacy', '/legal/sellers'].map((p) => ({
+  const staticRoutes = ['', '/catalog', '/promotions', '/suppliers', '/brands', '/rfq', '/blog', '/consult', '/financing'].map((p) => ({
     url: `${SITE_URL}${p}`,
     lastModified: new Date(),
     changeFrequency: 'weekly' as const,
@@ -54,5 +54,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { ...e, url: uz, alternates: { languages } },
     ];
   };
-  return [...staticRoutes, ...productUrls, ...sellerUrls, ...brandUrls, ...posts].flatMap(both);
+  // Документы есть только на русском: /uz/legal/… объявляет canonical на
+  // русскую версию, а в карту сайта идут только канонические адреса.
+  const legal = ['/legal/terms', '/legal/privacy', '/legal/sellers'].map((p) => ({
+    url: `${SITE_URL}${p}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+  }));
+  return [...[...staticRoutes, ...productUrls, ...sellerUrls, ...brandUrls, ...posts].flatMap(both), ...legal];
 }

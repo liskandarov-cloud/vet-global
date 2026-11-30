@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { flatDescription, latin, mergeFacts, splitDescription } from './product-facts';
+import { flatDescription, latin, mergeFacts, splitDescription, unitUz } from './product-facts';
 
 describe('splitDescription', () => {
   it('строки «Метка: значение» — в таблицу, остальное — абзацами', () => {
@@ -46,5 +46,15 @@ describe('latin', () => {
     expect(latin('НПЦ БелАгроГен (Беларусь)')).toBe('NPTs BelAgroGen (Belarus)');
     expect(latin('АВИВАК')).toBe('AVIVAK');
     expect(latin('Kaesler Nutrition GmbH (Германия)')).toBe('Kaesler Nutrition GmbH (Germaniya)');
+  });
+});
+
+describe('unitUz', () => {
+  it('единицы фасовки и цены по-узбекски', () => {
+    expect(unitUz('флакон')).toBe('flakon');
+    expect(unitUz('канистра')).toBe('kanistra');
+    expect(unitUz('1000 доз')).toBe('1000 doza');
+    expect(unitUz('упаковка')).toBe('qadoq');
+    expect(unitUz('кг')).toBe('kg');
   });
 });

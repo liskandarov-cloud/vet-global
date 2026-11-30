@@ -1,4 +1,6 @@
+import type { Metadata } from 'next';
 import { serverFetch } from '@/lib/server-api';
+import { langAlternates } from '@/lib/seo';
 import type { Category, Product } from '@/lib/types';
 import { pickVariety } from '@/lib/home-picks';
 import HomeView, { type HomeData, type Post, type Seller } from './HomeView';
@@ -7,6 +9,13 @@ import HomeView, { type HomeData, type Post, type Seller } from './HomeView';
 // но один раз на пересборку (serverFetch кэширует ответы), а не у каждого
 // посетителя. Без категорий считаем, что API не ответил, — тогда страница
 // запросит данные сама.
+// Canonical главной — здесь, а не в общем layout: там он достался бы всем
+// страницам без своего (вход, корзина) и объявил бы их копиями главной.
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await props.params;
+  return { alternates: langAlternates(lang, '') };
+}
+
 export default async function HomePage() {
   const [categories, promos, verified, posts, all, sellers, brands, latest] = await Promise.all([
     serverFetch<Category[]>('/categories'),

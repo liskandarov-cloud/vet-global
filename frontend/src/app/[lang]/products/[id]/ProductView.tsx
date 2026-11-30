@@ -29,7 +29,7 @@ import { Product, Offer } from '@/lib/types';
 import { ProductCard } from '@/components/ProductCard';
 import { formatMoney } from '@/lib/utils';
 import { expiryInfo } from '@/lib/expiry';
-import { ANIMALS, hasCyrillic, latin, mergeFacts, splitDescription } from '@/lib/product-facts';
+import { ANIMALS, hasCyrillic, latin, mergeFacts, splitDescription, unitUz } from '@/lib/product-facts';
 import { applyPromotion, effectiveUnitPrice, unitPriceForQty } from '@/lib/pricing';
 
 interface Review { id: string; buyerName: string; rating: number; comment: string; createdAt: string }
@@ -216,6 +216,8 @@ export default function ProductView({ initial }: { initial?: Product | null }) {
     ? product.images
     : ['/products/vaccine.jpg'];
 
+  // Единицы фасовки на /uz — по-узбекски (продавец пишет их по-русски).
+  const unit = (s: string) => (lang === 'uz' ? unitUz(s) : s);
   const desc = splitDescription((lang === 'uz' && product.descriptionUz) || product.description || '');
   const animal = ANIMALS.find((a) => a.value === product.animalType);
   // На узбекской странице поля с кириллицей не показываем: узбекских версий
@@ -317,7 +319,7 @@ export default function ProductView({ initial }: { initial?: Product | null }) {
             )}
             <div className="flex items-center gap-2">
               <div className="font-heading text-4xl font-extrabold text-gradient">{onRequest ? <span className="text-2xl">{tt('Цена по запросу', 'Narx soʻrov boʻyicha')}</span> : formatMoney(unitPrice)}</div>
-              {selectedOffer?.packUnit && <span className="text-sm text-ink-subtle">/ {selectedOffer.packUnit}</span>}
+              {selectedOffer?.packUnit && <span className="text-sm text-ink-subtle">/ {unit(selectedOffer.packUnit)}</span>}
               {hasContract && (
                 <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700">{tt('по договору', 'shartnoma boʻyicha')}</span>
               )}
@@ -328,8 +330,8 @@ export default function ProductView({ initial }: { initial?: Product | null }) {
                 </>
               )}
             </div>
-            {selectedOffer && packNote(selectedOffer, tt) && !hasContract && (
-              <div className="mt-1 text-xs text-ink-subtle">{packNote(selectedOffer, tt)}</div>
+            {selectedOffer && packNote(selectedOffer, tt, unit) && !hasContract && (
+              <div className="mt-1 text-xs text-ink-subtle">{packNote(selectedOffer, tt, unit)}</div>
             )}
             <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-subtle">
               <span>{t('product.minOrder')}: {effMinOrder}</span>
@@ -473,11 +475,11 @@ export default function ProductView({ initial }: { initial?: Product | null }) {
                                 <span className="ml-1 rounded bg-red-50 px-1 text-[10px] font-semibold text-red-600">−{o.promoPercent}%</span>
                               </>
                             )}
-                            {o.packUnit && <span className="ml-1 text-xs text-ink-subtle">/ {o.packUnit}</span>}
+                            {o.packUnit && <span className="ml-1 text-xs text-ink-subtle">/ {unit(o.packUnit)}</span>}
                             {isCheapest && offers.length > 1 && (
                               <span className="ml-2 rounded bg-teal-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">{tt('мин. цена', 'min. narx')}</span>
                             )}
-                            {packNote(o, tt) && <div className="text-xs text-ink-subtle">{packNote(o, tt)}</div>}
+                            {packNote(o, tt, unit) && <div className="text-xs text-ink-subtle">{packNote(o, tt, unit)}</div>}
                             {o.netTermDays ? (
                               <div className="text-xs text-ink-subtle">{tt('отсрочка', 'muddatli toʻlov')} {o.netTermDays} {tt('дн.', 'kun')}</div>
                             ) : null}
@@ -679,13 +681,13 @@ function Detail({
 }
 
 // Подпись-расшифровка фасовки: «22 400 сум за 1000 доз · флакон 5000 доз».
-function packNote(o: Offer, tt: (ru: string, uz: string) => string): string | null {
+function packNote(o: Offer, tt: (ru: string, uz: string) => string, unit: (s: string) => string): string | null {
   const qty = o.priceUnitQty ?? 1;
   const size = o.packSize ?? 1;
   if (qty === 1 && size === 1) return null;
-  const noun = (o.priceUnit ?? '').replace(/^[\d\s]+/, '').trim(); // «1000 доз» → «доз»
+  const noun = unit((o.priceUnit ?? '').replace(/^[\d\s]+/, '').trim()); // «1000 доз» → «доз»
   const price = `${Math.round(o.price).toLocaleString('ru-RU')} ${tt('сум', 'soʻm')}`;
-  const base = o.priceUnit ? tt(`${price} за ${o.priceUnit}`, `${o.priceUnit} uchun ${price}`) : price;
-  const pack = [o.packUnit, size.toLocaleString('ru-RU'), noun].filter(Boolean).join(' ');
+  const base = o.priceUnit ? tt(`${price} за ${o.priceUnit}`, `${unit(o.priceUnit)} uchun ${price}`) : price;
+  const pack = [o.packUnit && unit(o.packUnit), size.toLocaleString('ru-RU'), noun].filter(Boolean).join(' ');
   return pack ? `${base} · ${pack}` : base;
 }
