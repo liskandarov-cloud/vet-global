@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { Plus, Pencil, Trash2, Upload, X, TrendingUp, Package, ShoppingCart } from 'lucide-react';
 import { toast } from 'sonner';
 import { api } from '@/lib/api';
@@ -453,6 +454,8 @@ function SellerContent() {
                     )}
                     {/* Свой счёт PDF: сервер отдаёт продавцу только его часть заказа. */}
                     <button className="btn-ghost ml-1 !px-2 !py-1 text-xs" onClick={() => downloadInvoice(o.id)}>{tt('Счёт PDF', 'Hisob PDF')}</button>
+                    {/* Платёжки покупателя, счёт-фактуры и акты — на странице заказа. */}
+                    <Link href={`/orders/${o.id}`} className="btn-ghost ml-1 !px-2 !py-1 text-xs text-teal-700">{tt('Оплата и документы', 'Toʻlov va hujjatlar')}</Link>
                     {o.transferPayments?.length ? (
                       <span className="ml-1 rounded-md bg-teal-100 px-2 py-0.5 text-xs text-teal-700">{tt('Оплачено перечислением', 'Oʻtkazma orqali toʻlangan')}</span>
                     ) : o.status !== 'CANCELLED' && !o.payments?.some((p: any) => p.status === 'PAID') ? (

@@ -667,6 +667,7 @@ model Order {
   parts            OrderPart[]
   payments         Payment[]
   transferPayments TransferPayment[]
+  documents        OrderDocument[]
 
   @@index([buyerId])
   @@index([status])
@@ -1074,4 +1075,37 @@ model TelegramChatState {
   lang      String   @default("ru")
   cart      Json?
   updatedAt DateTime @updatedAt
+}
+
+// Документы сделки по заказу: платёжное поручение от покупателя, счёт-фактура,
+// акт, накладная, договор от продавца. Файл закрытый — его выдаёт только
+// /orders/:id/documents/:docId/file участникам заказа.
+enum OrderDocKind {
+  PAYMENT_ORDER // платёжное поручение (покупатель)
+  INVOICE_FACTURA // счёт-фактура (продавец)
+  ACT // акт приёма-передачи / выполненных работ
+  WAYBILL // накладная
+  CONTRACT // договор
+  OTHER
+}
+
+model OrderDocument {
+  id           String       @id @default(uuid())
+  orderId      String
+  // Часть заказа (продавец), к которой относится документ: платёжка — кому
+  // платили, счёт-фактура — от кого.
+  sellerId     String
+  uploadedById String
+  kind         OrderDocKind
+  fileUrl      String
+  fileName     String?
+  number       String?
+  docDate      DateTime?
+  amount       Decimal?     @db.Decimal(12, 2)
+  note         String?
+  createdAt    DateTime     @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, sellerId])
 }
