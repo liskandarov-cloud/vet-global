@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Blog · Блог",
+    "uz": "Vaksina narxi: bir doza va qadoqni tanlash",
+    "ru": "Цена вакцины: считаем за дозу"
+  },
+  "uz": "💉 Vaksina narxlarini qanday solishtirish: bir doza narxi\nFlakon narxi koʻp narsani anglatmaydi: flakonda 1000 dan 5000 gacha doza boʻladi. Bir doza narxini qanday hisoblash va vaksinani isrof qilmaslik uchun qadoqni bosh soniga qarab tanlash — maqolada.",
+  "ru": "💉 Как сравнивать цены на вакцины: цена за дозу\nЦена флакона мало что говорит: во флаконе от 1000 до 5000 доз. Как посчитать цену одной дозы и подобрать фасовку под поголовье, чтобы не выбрасывать вакцину, — в статье.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Oʻqish",
+      "url": "https://vethub.uz/uz/blog/kak-sravnivat-tseny-na-vaktsiny-tsena-za-dozu-i-vybor-fasovki"
+    },
+    {
+      "text": "🇷🇺 Читать",
+      "url": "https://vethub.uz/blog/kak-sravnivat-tseny-na-vaktsiny-tsena-za-dozu-i-vybor-fasovki"
+    }
+  ]
+}

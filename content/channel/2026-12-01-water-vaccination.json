@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Blog · Блог",
+    "uz": "Suv orqali vaksinatsiya: 9 qoida",
+    "ru": "Вакцинация через воду: 9 правил"
+  },
+  "uz": "💧 Suv orqali vaksinatsiya: 9 qoida\nXlor, dezinfektant qoldiqlari yoki juda uzoq ichirish tirik vaksinani nobud qiladi — vaksinatsiya «qogʻozda» oʻtadi, immunitet esa boʻlmaydi. Suvni qanday tayyorlash, stabilizator va chanqoq nima uchun kerak, nippel liniyalarini qanday toʻldirish va qamrovni tekshirish — maqolada.",
+  "ru": "💧 Вакцинация через воду: 9 правил\nХлор, остатки дезинфектанта или слишком долгое выпаивание губят живую вакцину — вакцинация проходит «на бумаге», а иммунитета нет. Как подготовить воду, зачем стабилизатор и жажда, как заполнить ниппельные линии и проверить охват — в статье.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Oʻqish",
+      "url": "https://vethub.uz/uz/blog/vaktsinatsiya-ptitsy-cherez-pitevuyu-vodu-9-pravil-chtoby-vaktsina-srabotala"
+    },
+    {
+      "text": "🇷🇺 Читать",
+      "url": "https://vethub.uz/blog/vaktsinatsiya-ptitsy-cherez-pitevuyu-vodu-9-pravil-chtoby-vaktsina-srabotala"
+    }
+  ]
+}

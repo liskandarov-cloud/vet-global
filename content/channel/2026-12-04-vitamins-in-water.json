@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Blog · Блог",
+    "uz": "Suv bilan vitaminlar: qachon va qanday",
+    "ru": "Витамины с водой: когда и как давать"
+  },
+  "uz": "🧪 Parrandaga suv bilan vitaminlar: qachon berish kerak\nVaksinatsiya, issiq, ozuqani almashtirish, koʻchirish — bu kunlarda parrandaga koʻproq vitamin kerak, u esa kamroq yeydi. Vitaminlarni qachon ichirish, dozani 1000 l ga qanday hisoblash, dozator bilan ishlash va nimani aralashtirmaslik — maqolada.",
+  "ru": "🧪 Витамины с водой для птицы: когда давать\nВакцинация, жара, смена корма, пересадка — в эти дни птице нужно больше витаминов, а ест она меньше. Когда выпаивать витамины, как рассчитать дозу на 1000 л, работать с дозатором и что нельзя смешивать — в статье.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Oʻqish",
+      "url": "https://vethub.uz/uz/blog/vitaminy-s-vodoy-dlya-ptitsy-kogda-davat-i-kak-ne-oshibitsya"
+    },
+    {
+      "text": "🇷🇺 Читать",
+      "url": "https://vethub.uz/blog/vitaminy-s-vodoy-dlya-ptitsy-kogda-davat-i-kak-ne-oshibitsya"
+    }
+  ]
+}

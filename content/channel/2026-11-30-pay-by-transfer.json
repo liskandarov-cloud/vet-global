@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Yangilik · Новость",
+    "uz": "Buyurtmani hisob boʻyicha toʻlash — qoʻngʻiroqlarsiz",
+    "ru": "Оплата по счёту — без звонков и переписки"
+  },
+  "uz": "💳 Buyurtmani hisob boʻyicha toʻlash — qoʻngʻiroq va yozishmalarsiz\nBuyurtma sahifasida — sotuvchining rekvizitlari, QQS bilan summa va tayyor toʻlov maqsadi. Har bir maydon bir tugma bilan nusxalanadi va bank-mijozga qoʻyiladi. Toʻlov topshiriqnomasini shu yerda biriktirasiz, sotuvchi tushumni tasdiqlaydi. Hisob-faktura, dalolatnoma va yuk xati ham oʻsha buyurtmada.",
+  "ru": "💳 Оплата заказа по счёту — без звонков и переписки\nНа странице заказа — реквизиты продавца, сумма с НДС и готовое назначение платежа. Каждое поле копируется одной кнопкой и вставляется в банк-клиент. Платёжку прикладываете там же, продавец подтверждает поступление. Счёт-фактура, акт и накладная — в том же заказе.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Batafsil",
+      "url": "https://vethub.uz/uz/blog/kak-oplatit-zakaz-na-vethub-perevod-po-schetu-i-dokumenty-sdelki"
+    },
+    {
+      "text": "🇷🇺 Подробнее",
+      "url": "https://vethub.uz/blog/kak-oplatit-zakaz-na-vethub-perevod-po-schetu-i-dokumenty-sdelki"
+    }
+  ]
+}
