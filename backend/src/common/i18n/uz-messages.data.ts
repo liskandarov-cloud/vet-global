@@ -221,4 +221,16 @@ export const UZ_MESSAGES: Record<string, string> = {
     'Bu sotuvchi hozir buyurtma qabul qilmayapti — boshqa narx taklifini tanlang',
   'Юрлицо не найдено среди ваших':
     'Yuridik shaxs sizning roʻyxatingizda topilmadi',
+  'Продавец прикладывает документы по поставке, не платёжку':
+    'Sotuvchi yetkazib berish hujjatlarini biriktiradi, toʻlov topshiriqnomasini emas',
+  'Покупатель прикладывает платёжку или прочий документ':
+    'Xaridor toʻlov topshiriqnomasi yoki boshqa hujjatni biriktiradi',
+  'Укажите продавца этого заказа':
+    'Ushbu buyurtmaning sotuvchisini koʻrsating',
+  'Загрузите файл через форму документов':
+    'Faylni hujjatlar shakli orqali yuklang',
+  'Удалить может тот, кто приложил документ':
+    'Hujjatni uni biriktirgan kishi oʻchira oladi',
+  'Покупатель загружает только документы по заказу':
+    'Xaridor faqat buyurtma boʻyicha hujjatlarni yuklaydi',
 };

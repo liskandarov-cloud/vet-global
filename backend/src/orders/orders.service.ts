@@ -886,7 +886,7 @@ export class OrdersService {
   // администратору нужно указать, чей именно, — кроме случая единственного
   // продавца, где выбора нет.
   // Счета заказа по продавцам: сумма каждого — то, что покупатель переводит.
-  private invoiceSplit(order: {
+  invoiceSplit(order: {
     items: { sellerId: string; productName: string; quantity: number; price: unknown }[];
     shipments: { sellerId: string | null; cost: unknown }[];
     deliveryQuote: Prisma.JsonValue;

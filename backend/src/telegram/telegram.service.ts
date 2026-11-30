@@ -214,7 +214,7 @@ export class TelegramService implements OnModuleInit, OnModuleDestroy {
     // Продавец отвечает на заказ кнопкой под уведомлением: «Подтвердить заказ»
     // (oc) или «Есть в наличии» для предзаказа (oa). Только из чата продавца;
     // права и переходы статуса проверяет тот же код, что у кабинета.
-    bot.callbackQuery(/^(oc|oa|os):(?:(SHIPPED|DELIVERED):)?([0-9a-f-]{36})$/, async (ctx) => {
+    bot.callbackQuery(/^(oc|oa|os|tp):(?:(SHIPPED|DELIVERED):)?([0-9a-f-]{36})$/, async (ctx) => {
       const [, act, target, orderId] = ctx.match!;
       const u = await this.prisma.user.findUnique({ where: { telegramChatId: String(ctx.chat?.id) } });
       const lang: BotLang = u?.telegramLang === 'uz' ? 'uz' : 'ru';
@@ -222,6 +222,8 @@ export class TelegramService implements OnModuleInit, OnModuleDestroy {
       const auth: AuthUser = { id: u.id, email: u.email, role: u.role, fullName: u.fullName, phone: u.phone, company: u.company };
       try {
         if (act === 'oa') await this.orders.confirmAvailability(orderId, auth);
+        // «Оплата получена» под уведомлением о платёжке покупателя.
+        else if (act === 'tp') await this.orders.markTransferPaid(orderId, auth);
         else if (act === 'oc') await this.orders.updateStatus(orderId, OrderStatus.CONFIRMED, auth);
         else if (target === 'SHIPPED') {
           // «Отгружен» из «Подтверждён» — через «В обработке»: порядок статусов
@@ -240,6 +242,7 @@ export class TelegramService implements OnModuleInit, OnModuleDestroy {
       const no = orderId.slice(0, 8);
       // Следующий шаг — следующей кнопкой: подтверждён → отгружен → доставлен.
       if (act === 'oa') return ctx.reply(t('seller_avail_done', lang));
+      if (act === 'tp') return ctx.reply(t('seller_paid_done', lang).replace('{no}', no));
       if (act === 'oc') {
         return ctx.reply(t('seller_confirm_done', lang).replace('{no}', no), {
           reply_markup: new InlineKeyboard().text(t('btn_shipped', lang), `os:SHIPPED:${orderId}`),

@@ -10,7 +10,10 @@ import {
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { api } from '@/lib/api';
-import { downloadInvoices } from '@/lib/invoices';
+import { downloadInvoices, invoiceFileName, invoiceSellerIds } from '@/lib/invoices';
+import { OrderPayment } from '@/components/OrderPayment';
+import { OrderDocuments } from '@/components/OrderDocuments';
+import type { PayTo } from '@/lib/order-docs';
 import { useAuth, useCart } from '@/lib/store';
 import { formatMoney } from '@/lib/utils';
 import { PROVIDER_LABEL, usePayProviders } from '@/lib/pay-providers';
@@ -52,6 +55,10 @@ function OrderContent() {
   const providers = usePayProviders();
   const [order, setOrder] = useState<any>(null);
   const [notFound, setNotFound] = useState(false);
+  // Кому и сколько платить переводом — по каждому продавцу; общая версия
+  // перечитывает оплату и документы после платёжки, подтверждения, вложения.
+  const [payTo, setPayTo] = useState<PayTo[]>([]);
+  const [docsVersion, setDocsVersion] = useState(0);
 
   // Локализованные ярлыки статусов (RU из модульных словарей + UZ по смыслу).
   const termLabel: Record<string, string> = {
@@ -119,6 +126,10 @@ function OrderContent() {
     [id],
   );
   useEffect(() => { if (id) load(); }, [id, load]);
+  useEffect(() => {
+    if (id) api.get(`/orders/${id}/pay-to`).then((r) => setPayTo(r.data)).catch(() => setPayTo([]));
+  }, [id, docsVersion]);
+  const docsChanged = () => { setDocsVersion((v) => v + 1); load(); };
 
   if (notFound) return <div className="py-24 text-center text-ink-subtle">{tt('Заказ не найден', 'Buyurtma topilmadi')}</div>;
   if (!order) return <div className="py-24 text-center text-ink-subtle">{tt('Загрузка…', 'Yuklanmoqda…')}</div>;
@@ -145,6 +156,15 @@ function OrderContent() {
       toast.success(tt(`Счетов по заказу: ${count} — по одному от каждого поставщика`, `Buyurtma boʻyicha hisob-fakturalar: ${count}`));
     }
   };
+  // Счёт одного продавца — для блока оплаты. Поставщик один — без sellerId:
+  // такой счёт остаётся «на весь заказ», и его номер уже в ЭДО.
+  const invoiceFor = async (sellerId: string) => {
+    const sid = invoiceSellerIds(order).length > 1 ? sellerId : undefined;
+    const { data } = await api.get(`/orders/${order.id}/invoice`, { params: sid ? { sellerId: sid } : undefined, responseType: 'blob' });
+    downloadBlob(data as BlobPart, invoiceFileName(order.id, sid), 'application/pdf');
+  };
+  const isSeller = user?.role === 'SELLER';
+  const isBuyerSide = order.buyerId === user?.id || user?.role === 'BUYER';
   const pay = async (provider: string) => {
     try {
       const { data } = await api.post('/payments', { orderId: id, provider });
@@ -155,7 +175,7 @@ function OrderContent() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <Link href="/dashboard" className="btn-ghost mb-4"><ArrowLeft size={16} /> {tt('Мои заказы', 'Mening buyurtmalarim')}</Link>
+      <Link href={isSeller ? '/seller' : '/dashboard'} className="btn-ghost mb-4"><ArrowLeft size={16} /> {isSeller ? tt('Кабинет продавца', 'Sotuvchi kabineti') : tt('Мои заказы', 'Mening buyurtmalarim')}</Link>
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -231,29 +251,31 @@ function OrderContent() {
 
         {/* Side: docs, payment, delivery */}
         <div className="space-y-4">
-          {order.buyerId !== user?.id ? null : order.status === 'PENDING' && order.approvalStatus === 'PENDING' ? (
+          {!isBuyerSide && !isSeller ? null : isBuyerSide && order.status === 'PENDING' && order.approvalStatus === 'PENDING' ? (
             <div className="card p-5">
               <h3 className="mb-2 font-semibold">{tt('Оплата', 'Toʻlov')}</h3>
               <p className="text-sm text-amber-700 dark:text-amber-300">{tt('Оплата откроется после согласования в организации', 'Toʻlov tashkilotda kelishilgandan soʻng ochiladi')}</p>
             </div>
-          ) : order.status === 'PENDING' && order.requiresConfirmation ? (
+          ) : isBuyerSide && order.status === 'PENDING' && order.requiresConfirmation ? (
             <div className="card p-5">
               <h3 className="mb-2 font-semibold">{tt('Оплата', 'Toʻlov')}</h3>
               <p className="text-sm text-amber-700 dark:text-amber-300">{tt('Заказ содержит позицию «под заказ». Оплата откроется после того, как продавец подтвердит наличие.', 'Buyurtmada «buyurtma asosida» pozitsiya bor. Toʻlov sotuvchi mavjudligini tasdiqlagach ochiladi.')}</p>
             </div>
-          ) : order.status === 'PENDING' ? (
-            <div className="card p-5">
-              <h3 className="mb-2 font-semibold">{tt('Оплата', 'Toʻlov')}</h3>
-              {providers?.length === 0 ? (
-                <p className="text-sm text-ink-muted">{tt('Онлайн-оплата пока не подключена. Оплатите заказ переводом по счёту продавца.', 'Onlayn toʻlov hali ulanmagan. Buyurtmani sotuvchi hisobi boʻyicha oʻtkazma bilan toʻlang.')}</p>
-              ) : (
-                <div className="flex gap-2">
-                  {(providers ?? []).map((p) => (
-                    <button key={p} className="btn-secondary flex-1 !px-2 !py-1.5 text-xs" onClick={() => pay(p)}>{PROVIDER_LABEL[p] ?? p}</button>
-                  ))}
+          ) : !cancelled ? (
+            <>
+              <OrderPayment orderId={order.id} mode={isSeller ? 'seller' : 'buyer'} list={payTo} onInvoice={invoiceFor} onChanged={docsChanged} />
+              {/* Онлайн-оплата — дополнительно, когда провайдер подключён. */}
+              {isBuyerSide && order.status === 'PENDING' && (providers ?? []).length > 0 && (
+                <div className="card p-5">
+                  <h3 className="mb-2 font-semibold">{tt('Оплатить онлайн', 'Onlayn toʻlash')}</h3>
+                  <div className="flex gap-2">
+                    {(providers ?? []).map((p) => (
+                      <button key={p} className="btn-secondary flex-1 !px-2 !py-1.5 text-xs" onClick={() => pay(p)}>{PROVIDER_LABEL[p] ?? p}</button>
+                    ))}
+                  </div>
                 </div>
               )}
-            </div>
+            </>
           ) : null}
 
           {payment && (
@@ -303,6 +325,16 @@ function OrderContent() {
               </div>
             ))}
           </div>
+
+          {(isBuyerSide || isSeller || user?.role === 'ADMIN') && (
+            <OrderDocuments
+              orderId={order.id}
+              role={isSeller ? 'SELLER' : user?.role === 'ADMIN' ? 'ADMIN' : 'BUYER'}
+              sellers={payTo.map((p) => ({ id: p.sellerId, company: p.company }))}
+              version={docsVersion}
+              onChanged={docsChanged}
+            />
+          )}
 
           {/* Отправок столько же, сколько поставщиков в заказе: у каждого свой
               перевозчик, трек-номер и стоимость. Раньше показывалась одна на

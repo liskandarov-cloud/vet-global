@@ -16,6 +16,7 @@ export const T: Dict = {
   seller_avail_done: { ru: '✅ Наличие подтверждено — покупатель может оплатить заказ.', uz: '✅ Mavjudlik tasdiqlandi — xaridor buyurtmani toʻlashi mumkin.' },
   seller_shipped_done: { ru: '🚚 Заказ #{no} отгружен — покупатель получил уведомление.', uz: '🚚 #{no} buyurtma joʻnatildi — xaridorga xabar yuborildi.' },
   seller_delivered_done: { ru: '📦 Заказ #{no} доставлен. Спасибо!', uz: '📦 #{no} buyurtma yetkazildi. Rahmat!' },
+  seller_paid_done: { ru: '💰 Оплата по заказу #{no} отмечена — покупатель получил уведомление.', uz: '💰 #{no} buyurtma toʻlovi belgilandi — xaridorga xabar yuborildi.' },
   btn_shipped: { ru: '🚚 Отгружен', uz: '🚚 Joʻnatildi' },
   btn_delivered: { ru: '📦 Доставлен', uz: '📦 Yetkazildi' },
   seller_only: { ru: 'Кнопка — для продавца этого заказа', uz: 'Tugma — shu buyurtma sotuvchisi uchun' },
