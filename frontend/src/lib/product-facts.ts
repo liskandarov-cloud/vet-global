@@ -38,6 +38,16 @@ export const latin = (s: string) =>
     return c === c.toLowerCase() ? l : l.charAt(0).toUpperCase() + l.slice(1);
   });
 
+// Единицы фасовки и цены на узбекской странице: продавец пишет их по-русски
+// («флакон», «1000 доз»). Известные слова переводятся, прочие — латиницей.
+const UNIT_UZ: Record<string, string> = {
+  упаковка: 'qadoq', бутылка: 'shisha', мешок: 'qop', шт: 'dona', штука: 'dona',
+  доза: 'doza', доз: 'doza', дозы: 'doza', таблетка: 'tabletka', таблеток: 'tabletka',
+  кг: 'kg', г: 'g', л: 'l', мл: 'ml',
+};
+export const unitUz = (s: string) =>
+  s.replace(/[А-Яа-яЁё]+/g, (w) => UNIT_UZ[w.toLowerCase()] ?? latin(w).toLowerCase());
+
 // Для мета-описаний и сниппетов: строки склеиваются в предложения.
 export const flatDescription = (text: string) => text.trim().replace(/\.?\s*\n+\s*/g, '. ');
 

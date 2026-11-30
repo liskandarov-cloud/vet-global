@@ -1,6 +1,15 @@
 import type { Metadata } from 'next';
 import { serverFetch, SITE_URL } from '@/lib/server-api';
 import { flatDescription, latin } from '@/lib/product-facts';
+
+// Кэш (ISR): без списка параметров Next рендерил страницу на каждый запрос, и
+// Worker на free-плане Cloudflare упирался в лимит CPU (ошибка 1102 → 503).
+// Пустой список — страница строится при первом запросе и дальше берётся из
+// кэша; новые адреса разрешены явно.
+export const dynamicParams = true;
+export function generateStaticParams() {
+  return [];
+}
 import { productJsonLd } from '@/lib/product-jsonld';
 
 // Метаданные карточки товара. Сама страница клиентская (`'use client'`) и

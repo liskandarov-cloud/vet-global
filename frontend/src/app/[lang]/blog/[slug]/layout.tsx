@@ -1,5 +1,14 @@
 import type { Metadata } from 'next';
 import { serverFetch, SITE_URL } from '@/lib/server-api';
+
+// Кэш (ISR): без списка параметров Next рендерил страницу на каждый запрос, и
+// Worker на free-плане Cloudflare упирался в лимит CPU (ошибка 1102 → 503).
+// Пустой список — страница строится при первом запросе и дальше берётся из
+// кэша; новые адреса разрешены явно.
+export const dynamicParams = true;
+export function generateStaticParams() {
+  return [];
+}
 import { langAlternates } from '@/lib/seo';
 
 // Метаданные статьи блога — серверный layout рядом с клиентской страницей.
@@ -34,7 +43,7 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const params = await props.params;
   const post = await serverFetch<Post>(`/blog/${params.slug}`);
-  if (!post?.title) return {};
+  if (!post?.title) return { alternates: langAlternates(params.lang, `/blog/${params.slug}`) };
   const uz = params.lang === 'uz';
 
   const title = (uz && post.titleUz) || post.metaTitle || post.title;

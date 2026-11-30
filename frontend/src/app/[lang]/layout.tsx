@@ -27,7 +27,9 @@ const TEXT = {
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
 }
-export const dynamicParams = false;
+// dynamicParams = false здесь не ставится: он наследуется вложенными
+// страницами (товар, поставщик, бренд, статья), и их кэш (ISR) отдавал 404
+// на любой адрес, не собранный заранее. Чужой язык отсекает notFound() ниже.
 
 export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await props.params;
