@@ -1,0 +1,39 @@
+# Посты в Telegram-канал площадки из content/channel (текст + обложка).
+#
+# Каждый день в 10:00 по Ташкенту уходят посты, чьё имя начинается с
+# сегодняшней даты (2026-12-01-…), — так очередь постов расписана заранее и
+# проходит проверку в pull request. Вручную — по именам файлов, сразу.
+# Повторный ручной запуск того же поста опубликует его ещё раз.
+
+name: Channel posts
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+    inputs:
+      files:
+        description: 'Имена файлов из content/channel без .json, через пробел (пусто — посты на сегодня)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency: channel-posts
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: content/channel
+      - name: Опубликовать
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          FILES: ${{ inputs.files }}
+        # Имена проверяет сам скрипт (только a-z, 0-9, дефис).
+        run: bash content/channel/post.sh $FILES

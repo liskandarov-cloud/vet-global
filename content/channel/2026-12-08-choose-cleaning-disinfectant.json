@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Blog · Блог",
+    "uz": "Yuvish va dezinfeksiya vositasini tanlash",
+    "ru": "Как подобрать моющее и дезсредство"
+  },
+  "uz": "🧴 Yuvish va dezinfeksiya vositasini qanday tanlash\nKislotali vositalar — mineral choʻkmalarga, ishqoriylari — organika va yogʻga qarshi. Parrandachilik uchun pH shkalasi va vositalarni tanlash jadvali — maqolada.",
+  "ru": "🧴 Как подобрать моющее и дезинфицирующее средство\nКислотные средства — против минеральных отложений, щелочные — против органики и жира. Шкала pH и таблица подбора средств для птицеводства — в статье.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Oʻqish",
+      "url": "https://vethub.uz/uz/blog/kak-podobrat-moyuschee-i-dezinfitsiruyuschee-sredstvo-pod-zadachu"
+    },
+    {
+      "text": "🇷🇺 Читать",
+      "url": "https://vethub.uz/blog/kak-podobrat-moyuschee-i-dezinfitsiruyuschee-sredstvo-pod-zadachu"
+    }
+  ]
+}

@@ -150,6 +150,18 @@ jobs:
 
           npm run test:e2e || { echo '--- логи API ---'; tail -80 /tmp/api.log; exit 1; }
 
+  content:
+    name: Контент — статьи и посты канала
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: content
+      - name: Статьи блога — валидный JSON с текстом на двух языках
+        run: for f in content/blog/*.json; do jq -e '.title and .titleUz and .content and .contentUz' "$f" > /dev/null || { echo "::error::$f"; exit 1; }; done
+      - name: Посты канала собираются (без отправки)
+        run: DRY_RUN=1 bash content/channel/post.sh $(cd content/channel && ls *.json | sed 's/\.json$//') > /dev/null
+
   frontend:
     name: Фронтенд — сборка
     runs-on: ubuntu-latest

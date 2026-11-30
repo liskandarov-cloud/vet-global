@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Blog · Блог",
+    "uz": "Sovuq zanjir: vaksinalarni saqlash va tashish",
+    "ru": "Холодовая цепь: хранение и перевозка вакцин"
+  },
+  "uz": "❄️ Sovuq zanjir: vaksinalarni qanday saqlash va tashish\nYoʻlda qizib ketgan vaksina tashqi koʻrinishidan oddiysidan farq qilmaydi, ammo undan keyin immunitet hosil boʻlmasligi mumkin. Turli vaksinalarga qanday harorat kerak, qabul qilishda va fermada nimani tekshirish — maqolada.",
+  "ru": "❄️ Холодовая цепь: как хранить и перевозить вакцины\nПерегретая в дороге вакцина внешне не отличается от нормальной, но иммунитета после неё может не быть. Какая температура нужна разным вакцинам и что проверить при приёмке и на ферме — в статье.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Oʻqish",
+      "url": "https://vethub.uz/uz/blog/holodovaya-tsep-kak-hranit-i-perevozit-vaktsiny-dlya-ptitsy"
+    },
+    {
+      "text": "🇷🇺 Читать",
+      "url": "https://vethub.uz/blog/holodovaya-tsep-kak-hranit-i-perevozit-vaktsiny-dlya-ptitsy"
+    }
+  ]
+}
