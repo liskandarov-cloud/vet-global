@@ -37,7 +37,13 @@ function candidates(): string[] {
 // ожидании спящего бэкенда нельзя — лучше отдать страницу без метаданных.
 const TIMEOUT_MS = 7000;
 
-export async function serverFetch<T = any>(path: string, revalidate = 60): Promise<T | null> {
+// Кэш на час, а не на минуту: каждая перестройка страницы пишет в KV её саму и
+// все её запросы, а у KV на free-плане 1000 записей в сутки. С минутой один
+// обход сайта ботом съедал сотни записей, 30.11.2026 лимит кончился: страницы
+// застряли в STALE, выкатка упала. Свежие цены и остатки страницы товара и
+// главная всё равно запрашивают в браузере — от серверного кэша зависят только
+// первая отрисовка и то, что видят поисковики.
+export async function serverFetch<T = any>(path: string, revalidate = 3600): Promise<T | null> {
   for (const base of candidates()) {
     try {
       const res = await fetch(`${base}${path}`, {
