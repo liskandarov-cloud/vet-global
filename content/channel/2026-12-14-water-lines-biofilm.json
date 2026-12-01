@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Blog · Блог",
+    "uz": "Biopardasiz sugʻorish liniyalari",
+    "ru": "Линии поения без биоплёнки"
+  },
+  "uz": "🚰 Toza sugʻorish liniyalari: biopardani qanday yoʻqotish\nQuvurlardagi bioparda dori va vaksinalarni bogʻlab oladi va nippellarni tiqib qoʻyadi. Partiyalar orasida liniyalarni yuvishning 8 bosqichi, suv kislotalashtiruvchisi va asosiy qoida: xlorli va kislotali vositalarni hech qachon aralashtirmang.",
+  "ru": "🚰 Чистые линии поения: как убрать биоплёнку\nБиоплёнка в трубах связывает лекарства и вакцины и забивает ниппели. 8 шагов промывки линий между партиями, подкислитель воды и главное правило: никогда не смешивайте хлорсодержащие и кислотные средства.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Oʻqish",
+      "url": "https://vethub.uz/uz/blog/chistye-linii-poeniya-kak-ubrat-bioplenku-i-podgotovit-vodu-k-novoy-partii"
+    },
+    {
+      "text": "🇷🇺 Читать",
+      "url": "https://vethub.uz/blog/chistye-linii-poeniya-kak-ubrat-bioplenku-i-podgotovit-vodu-k-novoy-partii"
+    }
+  ]
+}

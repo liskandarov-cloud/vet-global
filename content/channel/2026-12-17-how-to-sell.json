@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Blog · Блог",
+    "uz": "Yetkazib beruvchilarga: VetHub da qanday sotish",
+    "ru": "Поставщикам: как продавать на VetHub"
+  },
+  "uz": "📦 Yetkazib beruvchilarga: VetHub da qanday sotish\nRoʻyxatdan oʻting, tekshiruvdan oʻting, narxnomani Excel dan yuklang — va butun Oʻzbekiston boʻylab fermalar va parrandachilik fabrikalaridan buyurtma oling. Toʻlov — toʻgʻridan-toʻgʻri hisob raqamingizga, yangi mahsulotlar — bizning kanalda.",
+  "ru": "📦 Поставщикам: как продавать на VetHub\nЗарегистрируйтесь, пройдите проверку, загрузите прайс из Excel — и получайте заказы от ферм и птицефабрик по всему Узбекистану. Оплата — напрямую на ваш расчётный счёт, новые товары — в нашем канале.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Oʻqish",
+      "url": "https://vethub.uz/uz/blog/kak-prodavat-na-vethub-instruktsiya-dlya-postavschikov-vetpreparatov"
+    },
+    {
+      "text": "🇷🇺 Читать",
+      "url": "https://vethub.uz/blog/kak-prodavat-na-vethub-instruktsiya-dlya-postavschikov-vetpreparatov"
+    }
+  ]
+}
