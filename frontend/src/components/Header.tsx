@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { stripLang } from '@/lib/lang-path';
 import { ShoppingCart, ShieldCheck, LogOut, LayoutDashboard, Sprout, Menu, X, ChevronDown } from 'lucide-react';
-import { useAuth, useCart, useFavorites } from '@/lib/store';
+import { useAuth, useCart, useFavorites, useHydrated } from '@/lib/store';
 import { useI18n, Lang } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from './ThemeToggle';
@@ -16,7 +16,8 @@ export function Header() {
   const { t, tt, lang, setLang } = useI18n();
   const { user, logout } = useAuth();
   const clearFav = useFavorites((s) => s.clear);
-  const count = useCart((s) => s.count());
+  const cartCount = useCart((s) => s.count());
+  const count = useHydrated() ? cartCount : 0;
   const router = useRouter();
   // Без языкового префикса: пункт меню «/catalog» активен и на /uz/catalog.
   const pathname = stripLang(usePathname());
@@ -101,8 +102,9 @@ export function Header() {
 
           <Link href="/cart" className="relative btn-ghost !px-2 lg:!px-4" aria-label={t('nav.cart')}>
             <ShoppingCart size={20} />
+            {/* Ширина по числу: оптовое «120» не помещалось в кружок 20×20. */}
             {count > 0 && (
-              <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-secondary text-xs text-white">{count}</span>
+              <span key={count} className="absolute -right-1 -top-1 grid h-5 min-w-5 animate-[pop_.3s_ease-out] place-items-center rounded-full bg-secondary px-1 text-xs font-semibold text-white">{count > 99 ? '99+' : count}</span>
             )}
           </Link>
 
