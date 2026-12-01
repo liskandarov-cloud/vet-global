@@ -6,6 +6,7 @@
 #   bash content/channel/post.sh [имя …]   без имён — посты на сегодня
 #                                          (имя начинается с даты по Ташкенту)
 #   DRY_RUN=1 …                            только проверить и показать
+#   ALREADY="имя …"                        эти посты уже в канале — пропустить
 #
 # Нужны TG_TOKEN и TG_CHANNEL (секреты TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL).
 set -euo pipefail
@@ -22,6 +23,7 @@ for name in "${names[@]}"; do
   [[ $name =~ ^[a-z0-9-]+$ ]] || { echo "::error::недопустимое имя $name"; exit 1; }
   f="$name.json"
   [ -f "$f" ] || { echo "::error::нет файла content/channel/$f"; exit 1; }
+  if [[ " ${ALREADY:-} " == *" $name "* ]]; then echo "уже в канале: $name — пропуск"; continue; fi
   # Пост публичный: кнопки ведут только на сайт и бота площадки.
   jq -e '(.buttons | length) > 0 and ([.buttons[].url | test("^https://(vethub\\.uz/|t\\.me/vethubuz_bot)")] | all)' "$f" >/dev/null \
     || { echo "::error::$name: нет кнопок или ссылка не на vethub.uz"; exit 1; }
