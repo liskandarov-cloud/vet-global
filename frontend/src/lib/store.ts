@@ -127,7 +127,15 @@ export const useCart = create<CartState>()(
       add: (item, qty) =>
         set((s) => {
           const key = cartKey(item);
-          const existing = s.items.find((i) => cartKey(i) === key);
+          // Карточка в каталоге кладёт товар без оффера, страница товара — с
+          // оффером. Это один и тот же товар: без склейки корзина держала две
+          // строки, а значок показывал «2» при одной позиции. Строку разных
+          // продавцов (два оффера) склейка не трогает.
+          const existing =
+            s.items.find((i) => cartKey(i) === key) ??
+            (item.offerId
+              ? s.items.find((i) => i.productId === item.productId && !i.offerId)
+              : s.items.find((i) => i.productId === item.productId));
           // minOrder || 1, а не ?? 1: оператор ?? пропускает ноль, и позиция
           // попадала в корзину с количеством 0 — строка есть, в сумму не входит,
           // оформить нельзя. Ноль достижим: при импорте прайса minOrder берётся
@@ -135,9 +143,11 @@ export const useCart = create<CartState>()(
           // setQty так и сделано, расхождение было только здесь.
           const addQty = qty ?? (item.minOrder || 1);
           if (existing) {
+            const k = cartKey(existing);
             return {
               items: s.items.map((i) =>
-                cartKey(i) === key ? { ...i, quantity: i.quantity + addQty } : i,
+                // Строка без оффера получает оффер: цену и продавца выбранного предложения.
+                cartKey(i) === k ? { ...i, ...(item.offerId && !i.offerId ? item : {}), quantity: i.quantity + addQty } : i,
               ),
             };
           }
