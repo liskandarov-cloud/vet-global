@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Brend · Бренд",
+    "uz": "AVIVAK: parrandachilik uchun vaksinalar",
+    "ru": "АВИВАК: вакцины для птицеводства"
+  },
+  "uz": "💉 Brend: AVIVAK (Rossiya)\nParrandachilik uchun vaksinalar: Nyukasl kasalligi, yuqumli bronxit, yuqumli bursal kasallik, laringotraxeit va parrandalar chechagiga qarshi tirik vaksinalar hamda inaktivlangan AVIVAK-IBK+NB+SSYA-76.",
+  "ru": "💉 Бренд: АВИВАК (Россия)\nВакцины для птицеводства: живые против ньюкаслской болезни, инфекционного бронхита, инфекционной бурсальной болезни, ларинготрахеита и оспы птиц, а также инактивированная АВИВАК-ИБК+НБ+ССЯ-76.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Katalog",
+      "url": "https://vethub.uz/uz/brands/avivak"
+    },
+    {
+      "text": "🇷🇺 Каталог",
+      "url": "https://vethub.uz/brands/avivak"
+    }
+  ]
+}

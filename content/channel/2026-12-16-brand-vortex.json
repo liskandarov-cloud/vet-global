@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Brend · Бренд",
+    "uz": "VORTEX: yuvish va dezinfeksiya",
+    "ru": "VORTEX: мойка и дезинфекция"
+  },
+  "uz": "🧴 Brend: VORTEX (Rossiya)\nParrandaxonalar biohimoyasi uchun professional vositalar: TANK ishqoriy va kislotali koʻpikli yuvish vositalari, FORBICID H, BIOTEC SUPER va Dezxlor dezinfektantlari, CIP-yuvish uchun KSILAN va SUPRACID suv kislotalashtiruvchisi. Tarkibi va konsentratsiyalari — har bir kartochkada.",
+  "ru": "🧴 Бренд: VORTEX (Россия)\nПрофессиональные средства для биозащиты птичников: щелочные и кислотные пенные моющие TANK, дезинфектанты ФОРБИЦИД Н, БИОТЕК СУПЕР и ДЕЗХЛОР, КСИЛАН для CIP-мойки и подкислитель воды СУПРАЦИД. Состав и концентрации — в каждой карточке.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Katalog",
+      "url": "https://vethub.uz/uz/brands/vortex"
+    },
+    {
+      "text": "🇷🇺 Каталог",
+      "url": "https://vethub.uz/brands/vortex"
+    }
+  ]
+}

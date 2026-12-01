@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Brend · Бренд",
+    "uz": "Bioveta: parranda, qoramol va otlar uchun",
+    "ru": "Bioveta: для птицы, КРС и лошадей"
+  },
+  "uz": "🐄 Brend: Bioveta (Chexiya)\nTurli hayvonlar uchun vaksina va preparatlar: parrandalar (Ornipest, Ornibron, Ornibur Intermediate Plus), qoramol (Biobos Respi 4), otlar (Bioequin FT) va quyonlar (Pestorin Mormyx), buzoqlar uchun Imulizin zardobi, Intramar DS va Estrophan.",
+  "ru": "🐄 Бренд: Bioveta (Чехия)\nВакцины и препараты для разных животных: птицы (Орнипест, Орниброн, Орнибур Интермедиат Плюс), КРС (Биобос Респи 4), лошадей (БиоЭквин ФТ) и кроликов (Песторин Мормикс), сыворотка Имулизин для телят, Интрамар ДС и Эстрофан.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Katalog",
+      "url": "https://vethub.uz/uz/brands/bioveta"
+    },
+    {
+      "text": "🇷🇺 Каталог",
+      "url": "https://vethub.uz/brands/bioveta"
+    }
+  ]
+}

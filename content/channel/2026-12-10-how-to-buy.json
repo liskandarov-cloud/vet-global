@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Blog · Блог",
+    "uz": "VetHub da qanday xarid qilish: 5 qadam",
+    "ru": "Как закупать на VetHub: 5 шагов"
+  },
+  "uz": "🛒 VetHub da qanday xarid qilish: 5 qadam\nPreparatni nomi yoki taʼsir etuvchi moddasi boʻyicha toping, yetkazib beruvchilar takliflarini solishtiring, «soʻrov boʻyicha» narxni soʻrang yoki RFQ oʻtkazing, bitta savatda bir nechta yetkazib beruvchidan buyurtma bering va hisob boʻyicha toʻlang.",
+  "ru": "🛒 Как закупать на VetHub: 5 шагов\nНайдите препарат по названию или действующему веществу, сравните предложения поставщиков, запросите цену «по запросу» или проведите RFQ, закажите у нескольких поставщиков в одной корзине и оплатите по счёту.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Oʻqish",
+      "url": "https://vethub.uz/uz/blog/kak-zakupat-vetpreparaty-na-vethub-poisk-sravnenie-tsen-zapros-i-zakaz"
+    },
+    {
+      "text": "🇷🇺 Читать",
+      "url": "https://vethub.uz/blog/kak-zakupat-vetpreparaty-na-vethub-poisk-sravnenie-tsen-zapros-i-zakaz"
+    }
+  ]
+}

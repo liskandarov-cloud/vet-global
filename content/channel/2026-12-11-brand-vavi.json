@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Brend · Бренд",
+    "uz": "VAvi: parrandalar uchun vaksinalar",
+    "ru": "VAvi: вакцины для птицы"
+  },
+  "uz": "💉 Brend: VAvi vaksinalari (Qingdao Vland, Xitoy)\nParrandalar uchun tirik va inaktivlangan vaksinalar: Nyukasl kasalligi (La Sota, Clone 30), infeksion bronxit (H120, 793B-like), bursal kasallik (MB shtammi), kombinatsiyalangan NI-HH1 hamda H9 parranda grippi komponentli ND(II+VII)+AI va NIEA. Har birida — saqlash sharoiti va bir doza narxi.",
+  "ru": "💉 Бренд: вакцины VAvi (Qingdao Vland, Китай)\nЖивые и инактивированные вакцины для птицы: болезнь Ньюкасла (La Sota, Clone 30), инфекционный бронхит (H120, 793B-like), бурсальная болезнь (штамм MB), комбинированная NI-HH1, а также ND(II+VII)+AI и NIEA с компонентом гриппа птиц H9. У каждой — условия хранения и цена за дозу.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Katalog",
+      "url": "https://vethub.uz/uz/brands/qingdao-vland-animal-health-group"
+    },
+    {
+      "text": "🇷🇺 Каталог",
+      "url": "https://vethub.uz/brands/qingdao-vland-animal-health-group"
+    }
+  ]
+}
