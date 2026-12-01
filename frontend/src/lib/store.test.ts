@@ -59,6 +59,22 @@ describe('useCart.add — добавление', () => {
     expect(useCart.getState().subtotal()).toBe(42000 + 39000);
   });
 
+  it('товар с карточки и тот же товар со страницы (с оффером) — одна строка', () => {
+    useCart.getState().add(product());
+    useCart.getState().add(product({ offerId: 'o1', sellerName: 'SAMMIX', price: 41000 }));
+    const items = useCart.getState().items;
+    expect(items).toHaveLength(1);
+    expect(items[0]).toMatchObject({ offerId: 'o1', sellerName: 'SAMMIX', price: 41000, quantity: 2 });
+    expect(useCart.getState().count()).toBe(2);
+  });
+
+  it('с карточки после страницы товара — в ту же строку с оффером', () => {
+    useCart.getState().add(product({ offerId: 'o1' }));
+    useCart.getState().add(product());
+    expect(useCart.getState().items).toHaveLength(1);
+    expect(useCart.getState().items[0]).toMatchObject({ offerId: 'o1', quantity: 2 });
+  });
+
   it('без минимального заказа количество по умолчанию единица', () => {
     useCart.getState().add(product({ minOrder: 0 }));
     expect(useCart.getState().items[0].quantity).toBe(1);

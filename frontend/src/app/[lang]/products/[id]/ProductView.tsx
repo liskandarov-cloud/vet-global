@@ -167,7 +167,10 @@ export default function ProductView({ initial }: { initial?: Product | null }) {
   const sellerName = selectedOffer?.seller?.company ?? product.seller?.company ?? undefined;
   // Позиция уже в корзине — показываем, сколько: после нажатия на телефоне
   // не менялось ничего, кроме уведомления.
-  const line = hydrated ? cartItems.find((i) => cartKey(i) === (selectedOffer?.id ?? product.id)) : undefined;
+  const line = hydrated
+    ? cartItems.find((i) => cartKey(i) === (selectedOffer?.id ?? product.id)) ??
+      cartItems.find((i) => i.productId === product.id && !i.offerId) // положен с карточки каталога
+    : undefined;
 
   const addToCart = () => {
     add(
