@@ -1,8 +1,15 @@
 'use client';
 
+import { useSyncExternalStore } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { api } from './api';
+
+// Корзина живёт в localStorage, на сервере её нет. До гидратации компонент
+// должен рисовать то же, что сервер («пусто»), иначе React видит расхождение
+// HTML и перерисовывает страницу целиком.
+const noSubscribe = () => () => {};
+export const useHydrated = () => useSyncExternalStore(noSubscribe, () => true, () => false);
 
 export interface AuthUser {
   id: string;

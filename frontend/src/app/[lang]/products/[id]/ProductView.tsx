@@ -19,12 +19,14 @@ import {
   CalendarClock,
   ClipboardCheck,
   Repeat,
+  Check,
+  MessageSquare,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import { SupplierRequest } from '@/components/SupplierRequest';
 import { useI18n } from '@/lib/i18n';
-import { useCart, useAuth } from '@/lib/store';
+import { cartKey, useCart, useAuth, useHydrated } from '@/lib/store';
 import { Product, Offer } from '@/lib/types';
 import { ProductCard } from '@/components/ProductCard';
 import { formatMoney } from '@/lib/utils';
@@ -42,6 +44,8 @@ export default function ProductView({ initial }: { initial?: Product | null }) {
   const { id } = useParams<{ id: string }>();
   const { t, tt, lang } = useI18n();
   const add = useCart((s) => s.add);
+  const cartItems = useCart((s) => s.items);
+  const hydrated = useHydrated();
   const currentUser = useAuth((s) => s.user);
 
   const [product, setProduct] = useState<Product | null>(initial ?? null);
@@ -161,6 +165,9 @@ export default function ProductView({ initial }: { initial?: Product | null }) {
   // оффер не в наличии. Товарный флаг перебивает оффер — это сигнал продавца.
   const effInStock = product.inStock && (selectedOffer ? selectedOffer.inStock : true);
   const sellerName = selectedOffer?.seller?.company ?? product.seller?.company ?? undefined;
+  // Позиция уже в корзине — показываем, сколько: после нажатия на телефоне
+  // не менялось ничего, кроме уведомления.
+  const line = hydrated ? cartItems.find((i) => cartKey(i) === (selectedOffer?.id ?? product.id)) : undefined;
 
   const addToCart = () => {
     add(
@@ -378,9 +385,15 @@ export default function ProductView({ initial }: { initial?: Product | null }) {
                 <button className="p-2.5" onClick={() => setQty((q) => q + 1)}><Plus size={16} /></button>
               </div>
               <button className="btn-primary flex-1" onClick={addToCart}>
-                <ShoppingCart size={18} /> {effInStock ? t('product.addToCart') : tt('Оформить предзаказ', 'Buyurtma berish')}
+                <ShoppingCart size={18} /> {line ? tt('Добавить ещё', 'Yana qoʻshish') : effInStock ? t('product.addToCart') : tt('Оформить предзаказ', 'Buyurtma berish')}
               </button>
             </div>
+            )}
+            {!onRequest && line && (
+              <Link href="/cart" className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-teal-50 px-3 py-2 text-sm font-medium text-teal-700">
+                <span className="flex items-center gap-1.5"><Check size={16} /> {tt(`В корзине: ${line.quantity} шт`, `Savatda: ${line.quantity} dona`)}</span>
+                <span>{tt('Перейти в корзину →', 'Savatga oʻtish →')}</span>
+              </Link>
             )}
 
             {/* Автопополнение — кроме «цены по запросу»: заказ по подписке на неё не оформится. */}
@@ -512,6 +525,12 @@ export default function ProductView({ initial }: { initial?: Product | null }) {
                       </td>
                       <td className="px-4 py-3 text-right">
                         <div className="flex items-center justify-end gap-1">
+                          {/* Цена 0 — «по запросу»: в корзину нельзя, сервер отобьёт заказ только при оформлении. */}
+                          {!((effPrice(o, o.minOrder) ?? o.price) > 0) ? (
+                            <a href="#request" className="btn-outline !px-3 !py-1.5 text-xs" onClick={(e) => e.stopPropagation()}>
+                              <MessageSquare size={14} /> {tt('Запросить', 'Soʻrash')}
+                            </a>
+                          ) : (
                           <button
                             className="btn-outline !px-3 !py-1.5 text-xs"
                             onClick={(e) => {
@@ -533,6 +552,7 @@ export default function ProductView({ initial }: { initial?: Product | null }) {
                           >
                             <ShoppingCart size={14} /> {tt('В корзину', 'Savatga')}
                           </button>
+                          )}
                           {currentUser?.role === 'ADMIN' && (
                             <button
                               aria-label={tt('Верификация', 'Tasdiqlash')}

@@ -17,8 +17,13 @@ export function SupplierRequest({ productId, productName, qty }: { productId: st
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ fullName: user?.fullName ?? '', phone: user?.phone ?? '', quantity: String(qty), message: '' });
 
+  // И при переходе по ссылке #request на той же странице (кнопка «Запросить»
+  // в таблице предложений), а не только при открытии страницы.
   useEffect(() => {
-    if (window.location.hash === '#request') setOpen(true);
+    const sync = () => { if (window.location.hash === '#request') setOpen(true); };
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
   }, []);
 
   const send = async () => {

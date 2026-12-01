@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, ReactNode } from 'react';
+import { useEffect, useState, ReactNode } from 'react';
 import { Toaster } from 'sonner';
 import { I18nProvider } from '@/lib/i18n';
 import type { Lang } from '@/lib/lang-path';
@@ -16,10 +16,21 @@ export function Providers({ children, lang }: { children: ReactNode; lang: Lang 
     loadFavorites();
   }, [refresh, loadFavorites]);
 
+  // На телефоне уведомление сверху закрывало шапку со значком корзины:
+  // «Добавлено в корзину» висело ровно поверх цифры, которую оно сообщает.
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
   return (
     <I18nProvider initialLang={lang}>
       {children}
-      <Toaster position="top-right" richColors />
+      <Toaster position={mobile ? 'bottom-center' : 'top-right'} richColors />
     </I18nProvider>
   );
 }

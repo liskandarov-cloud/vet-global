@@ -77,3 +77,25 @@ describe('карточка товара и акция', () => {
     expect(screen.getByText(/81\s?000/)).toBeTruthy();
   });
 });
+
+describe('карточка товара и корзина', () => {
+  it('после добавления вместо кнопки — счётчик с количеством, он меняет корзину', async () => {
+    const ue = userEvent.setup();
+    render(<ProductCard product={product()} />);
+    await ue.click(screen.getByRole('button', { name: /корзин|cart|savat/i }));
+
+    expect(screen.getByRole('group', { name: /в корзине|savatda/i })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /в корзине: 2|savatda: 2/i })).toBeTruthy();
+
+    await ue.click(screen.getByRole('button', { name: /больше|koʻproq/i }));
+    expect(useCart.getState().items[0].quantity).toBe(3);
+
+    await ue.click(screen.getByRole('button', { name: /меньше|kamroq/i }));
+    expect(useCart.getState().items[0].quantity).toBe(2);
+
+    // На минимальном заказе минус убирает позицию, и снова видна кнопка.
+    await ue.click(screen.getByRole('button', { name: /убрать|olib tashlash/i }));
+    expect(useCart.getState().items).toHaveLength(0);
+    expect(screen.getByRole('button', { name: /корзин|cart|savat/i })).toBeTruthy();
+  });
+});

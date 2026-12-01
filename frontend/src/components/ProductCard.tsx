@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { ShieldCheck, FileText, Star, ShoppingCart, Heart, Scale, MessageSquare } from 'lucide-react';
+import { ShieldCheck, FileText, Star, ShoppingCart, Heart, Scale, MessageSquare, Minus, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Product } from '@/lib/types';
-import { useCart, useFavorites, useAuth } from '@/lib/store';
+import { cartKey, useCart, useFavorites, useAuth, useHydrated } from '@/lib/store';
 import { useI18n } from '@/lib/i18n';
 import { formatMoney } from '@/lib/utils';
 import { latin } from '@/lib/product-facts';
@@ -15,6 +15,12 @@ const PLACEHOLDER = '/products/vaccine.jpg';
 export function ProductCard({ product }: { product: Product }) {
   const { t, tt, lang } = useI18n();
   const add = useCart((s) => s.add);
+  const setQty = useCart((s) => s.setQty);
+  const removeLine = useCart((s) => s.remove);
+  // Товар уже в корзине — вместо кнопки счётчик: без него после нажатия
+  // ничего не менялось, и на телефоне было непонятно, добавилось ли и сколько.
+  const inCart = useCart((s) => s.items.find((i) => i.productId === product.id));
+  const line = useHydrated() ? inCart : undefined;
   const favIds = useFavorites((s) => s.ids);
   const toggleFav = useFavorites((s) => s.toggle);
   const user = useAuth((s) => s.user);
@@ -132,6 +138,24 @@ export function ProductCard({ product }: { product: Product }) {
             <Link href={`/products/${product.id}`} className="btn-primary w-full shrink-0 sm:w-auto !px-3 !py-2" aria-label={tt('Сравнить цены', 'Narxlarni solishtirish')}>
               <Scale size={16} />
             </Link>
+          ) : line ? (
+            <div role="group" aria-label={tt('В корзине', 'Savatda')} className="flex w-full shrink-0 items-center justify-between rounded-lg border border-teal-300 bg-teal-50 text-teal-700 sm:w-auto">
+              {line.quantity <= (line.minOrder || 1) ? (
+                <button className="grid h-8 w-9 place-items-center" aria-label={tt('Убрать из корзины', 'Savatdan olib tashlash')} onClick={() => removeLine(cartKey(line))}>
+                  <Trash2 size={15} />
+                </button>
+              ) : (
+                <button className="grid h-8 w-9 place-items-center" aria-label={tt('Меньше', 'Kamroq')} onClick={() => setQty(cartKey(line), line.quantity - 1)}>
+                  <Minus size={16} />
+                </button>
+              )}
+              <Link href="/cart" className="min-w-8 px-1 text-center text-sm font-semibold" aria-label={tt(`В корзине: ${line.quantity}`, `Savatda: ${line.quantity}`)}>
+                {line.quantity}
+              </Link>
+              <button className="grid h-8 w-9 place-items-center" aria-label={tt('Больше', 'Koʻproq')} onClick={() => setQty(cartKey(line), line.quantity + 1)}>
+                <Plus size={16} />
+              </button>
+            </div>
           ) : (
             <button
               className="btn-primary w-full shrink-0 sm:w-auto !px-3 !py-2"
