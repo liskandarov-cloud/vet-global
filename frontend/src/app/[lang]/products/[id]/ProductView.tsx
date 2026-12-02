@@ -439,7 +439,8 @@ export default function ProductView({ initial }: { initial?: Product | null }) {
                   <th className="px-4 py-3 font-medium">{tt('Срок', 'Muddat')}</th>
                   <th className="px-4 py-3 font-medium">{tt('Мин. заказ', 'Min. buyurtma')}</th>
                   <th className="px-4 py-3 font-medium">{tt('Гарантии', 'Kafolatlar')}</th>
-                  <th className="px-4 py-3"></th>
+                  {/* Кнопка закреплена справа: на телефоне таблица шире экрана, и «В корзину» уезжала за край. */}
+                  <th className="sticky right-0 bg-slate-50 px-4 py-3"></th>
                 </tr>
               </thead>
               <tbody>
@@ -526,16 +527,17 @@ export default function ProductView({ initial }: { initial?: Product | null }) {
                           )}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className={`sticky right-0 px-4 py-3 text-right shadow-[-8px_0_8px_-8px_rgba(15,23,42,0.15)] ${isSel ? 'bg-teal-50' : 'bg-white'}`}>
                         <div className="flex items-center justify-end gap-1">
                           {/* Цена 0 — «по запросу»: в корзину нельзя, сервер отобьёт заказ только при оформлении. */}
                           {!((effPrice(o, o.minOrder) ?? o.price) > 0) ? (
-                            <a href="#request" className="btn-outline !px-3 !py-1.5 text-xs" onClick={(e) => e.stopPropagation()}>
-                              <MessageSquare size={14} /> {tt('Запросить', 'Soʻrash')}
+                            <a href="#request" className="btn-outline !px-3 !py-1.5 text-xs" aria-label={tt('Запросить у поставщика', 'Yetkazib beruvchidan soʻrash')} onClick={(e) => e.stopPropagation()}>
+                              <MessageSquare size={14} /> <span className="hidden sm:inline">{tt('Запросить', 'Soʻrash')}</span>
                             </a>
                           ) : (
                           <button
                             className="btn-outline !px-3 !py-1.5 text-xs"
+                            aria-label={tt('В корзину', 'Savatga')}
                             onClick={(e) => {
                               e.stopPropagation();
                               add(
@@ -553,7 +555,7 @@ export default function ProductView({ initial }: { initial?: Product | null }) {
                               toast.success(`${tt('Добавлено', 'Qoʻshildi')}: ${o.seller?.company ?? tt('поставщик', 'yetkazib beruvchi')}`);
                             }}
                           >
-                            <ShoppingCart size={14} /> {tt('В корзину', 'Savatga')}
+                            <ShoppingCart size={14} /> <span className="hidden sm:inline">{tt('В корзину', 'Savatga')}</span>
                           </button>
                           )}
                           {currentUser?.role === 'ADMIN' && (
