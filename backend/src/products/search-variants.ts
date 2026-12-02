@@ -84,5 +84,10 @@ export function searchVariants(query: string): string[] {
     out.push(lat);
     if (lat.includes('k')) out.push(lat.replace(/k/g, 'c'));
   }
+  // «Ла-Сота» и «La Sota», «Клон-30» и «Clone 30»: штамм пишут то через дефис,
+  // то через пробел, и вариант с другим разделителем не находился.
+  for (const v of [...out]) {
+    if (/[\s-]/.test(v)) out.push(v.replace(/[\s-]+/g, ' '), v.replace(/[\s-]+/g, '-'));
+  }
   return [...new Set(out.map((v) => v.toLowerCase()))].filter((v) => v.length >= 2);
 }
