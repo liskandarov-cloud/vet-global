@@ -1,8 +1,9 @@
 # Посты в Telegram-канал площадки из content/channel (текст + обложка).
 #
-# Каждый день в 10:00 по Ташкенту уходят посты, чьё имя начинается с
-# сегодняшней даты (2026-12-01-…), — так очередь постов расписана заранее и
-# проходит проверку в pull request. Вручную — по именам файлов, сразу.
+# Очередь постов расписана заранее (имя начинается с даты: 2026-12-01-…) и
+# проходит проверку в pull request. Три запуска в день; пост уходит в первом,
+# попавшем в окно 09–20 по Ташкенту, — один в сутки (правила — в post.sh).
+# Вручную — по именам файлов, сразу.
 #
 # Повторно пост не уходит: перед отправкой прогон собирает из логов прошлых
 # успешных прогонов, что уже опубликовано. Расписание GitHub опаздывает на
@@ -14,7 +15,9 @@ name: Channel posts
 
 on:
   schedule:
-    - cron: '0 5 * * *'
+    # 09:23, 12:23, 15:23 по Ташкенту. Не в начало часа: там GitHub чаще
+    # задерживает и пропускает запуски. Лишние запуски ничего не публикуют.
+    - cron: '23 4,7,10 * * *'
   workflow_dispatch:
     inputs:
       files:
@@ -39,11 +42,19 @@ jobs:
       - name: Что уже опубликовано
         env:
           GH_TOKEN: ${{ github.token }}
+        # 40 прогонов при трёх в день — почти две недели, с запасом на догон в три дня.
         run: |
-          ids=$(gh run list -R "$GITHUB_REPOSITORY" --workflow channel-posts.yml --status success --limit 20 --json databaseId --jq '.[].databaseId')
-          done_list=$(for id in $ids; do gh run view "$id" -R "$GITHUB_REPOSITORY" --log 2>/dev/null | grep -o 'опубликовано: [a-z0-9-]\+' || true; done | sed 's/^опубликовано: //' | sort -u | tr '\n' ' ')
-          echo "уже в канале: ${done_list:-ничего}"
-          echo "ALREADY=$done_list" >> "$GITHUB_ENV"
+          done_list=''; last=''
+          while read -r id created; do
+            got=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --log 2>/dev/null | grep -o 'опубликовано: [a-z0-9-]\+' | sed 's/^опубликовано: //' || true)
+            [ -n "$got" ] || continue
+            done_list="$done_list $got"
+            d=$(TZ=Asia/Tashkent date -d "$created" +%F)
+            if [[ "$d" > "$last" ]]; then last=$d; fi
+          done < <(gh run list -R "$GITHUB_REPOSITORY" --workflow channel-posts.yml --status success --limit 40 --json databaseId,createdAt --jq '.[] | "\(.databaseId) \(.createdAt)"')
+          done_list=$(echo $done_list | tr ' ' '\n' | sort -u | tr '\n' ' ')
+          echo "уже в канале: ${done_list:-ничего}; последний пост: ${last:-нет}"
+          { echo "ALREADY=$done_list"; echo "LAST_POSTED=$last"; } >> "$GITHUB_ENV"
       - name: Опубликовать
         env:
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

@@ -21,6 +21,12 @@ describe('searchVariants', () => {
     expect(cyrToLat('ўғит')).toBe('ogit');
   });
 
+  it('штамм через дефис находит написание через пробел и наоборот', () => {
+    expect(searchVariants('Ла-Сота')).toEqual(expect.arrayContaining(['ла-сота', 'la sota']));
+    expect(searchVariants('La Sota')).toEqual(expect.arrayContaining(['ла сота', 'ла-сота']));
+    expect(searchVariants('Clone 30')).toContain('clone-30');
+  });
+
   it('исходный запрос всегда первым, без дублей и пустых', () => {
     expect(searchVariants('  Энрофлон  ')[0]).toBe('энрофлон');
     expect(searchVariants('10%')).toEqual(['10%']);
