@@ -3,10 +3,18 @@
 # <имя>.png рядом (делается cover.py). Текст: сначала по-узбекски, затем
 # по-русски, первая строка каждой части — заголовок.
 #
-#   bash content/channel/post.sh [имя …]   без имён — посты на сегодня
-#                                          (имя начинается с даты по Ташкенту)
+#   bash content/channel/post.sh [имя …]   с именами — эти посты, сразу
+#   bash content/channel/post.sh           по расписанию: один пост в сутки
 #   DRY_RUN=1 …                            только проверить и показать
 #   ALREADY="имя …"                        эти посты уже в канале — пропустить
+#   LAST_POSTED=ГГГГ-ММ-ДД                 дата последнего поста (по Ташкенту)
+#
+# По расписанию: в окне 09–20 по Ташкенту уходит самый ранний ещё не
+# опубликованный пост с датой не позже сегодняшней (дата — начало имени),
+# если сегодня поста ещё не было. Расписание GitHub опаздывает на часы:
+# запуск на 10:00 приходил в 04:35 ночи и на следующие сутки, — так пост не
+# уходит ночью, а пропущенный день догоняется следующим запуском. Догоняем
+# не дальше трёх дней назад: старее — значит, его решили не выкладывать.
 #
 # Нужны TG_TOKEN и TG_CHANNEL (секреты TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL).
 set -euo pipefail
@@ -14,8 +22,14 @@ cd "$(dirname "$0")"
 
 names=("$@")
 if [ ${#names[@]} -eq 0 ]; then
-  today=$(TZ=Asia/Tashkent date +%F)
-  for f in "$today"-*.json; do [ -e "$f" ] && names+=("${f%.json}"); done
+  read -r today hour since < <(python3 -c 'import datetime as d; t = d.datetime.now(d.timezone(d.timedelta(hours=5))); print(t.date(), t.hour, t.date() - d.timedelta(days=3))')
+  if (( hour < 9 || hour >= 20 )); then echo "вне окна 09–20 по Ташкенту (сейчас $hour ч) — пропуск"; exit 0; fi
+  if [ "${LAST_POSTED:-}" = "$today" ]; then echo "сегодня ($today) пост уже был"; exit 0; fi
+  for f in 20??-??-??-*.json; do
+    n=${f%.json}; d=${n:0:10}
+    if [[ "$d" > "$today" || "$d" < "$since" || " ${ALREADY:-} " == *" $n "* ]]; then continue; fi
+    names=("$n"); break
+  done
   [ ${#names[@]} -gt 0 ] || { echo "на $today постов нет"; exit 0; }
 fi
 
