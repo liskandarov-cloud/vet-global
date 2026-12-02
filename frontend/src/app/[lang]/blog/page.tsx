@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { api } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
+import { formatDate } from '@/lib/utils';
 
 interface Post {
   id: string;
@@ -54,7 +55,7 @@ export default function BlogPage() {
               )}
               <div className="p-5">
                 <div className="text-xs text-ink-subtle">
-                  {new Date(p.createdAt).toLocaleDateString(lang === 'uz' ? 'uz-UZ' : 'ru-RU')}
+                  {formatDate(p.createdAt)}
                 </div>
                 <h2 className="mt-1 font-heading text-lg font-bold">{title}</h2>
                 {excerpt && <p className="mt-2 line-clamp-2 text-sm text-ink-muted">{excerpt}</p>}

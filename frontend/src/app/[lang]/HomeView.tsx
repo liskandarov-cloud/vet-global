@@ -11,7 +11,7 @@ import { useI18n } from '@/lib/i18n';
 import { Category, Product } from '@/lib/types';
 import { ProductCard } from '@/components/ProductCard';
 import { pickVariety } from '@/lib/home-picks';
-import { formatMoney } from '@/lib/utils';
+import { formatDate, formatMoney } from '@/lib/utils';
 
 const HERO = 'https://images.unsplash.com/photo-1559056749-afb9dc6647ba?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000';
 
@@ -240,7 +240,7 @@ export default function HomeView({ initial }: { initial?: HomeData }) {
           <div className="grid gap-4 md:grid-cols-3">
             {posts.map((p) => (
               <Link key={p.id} href={`/blog/${p.slug}`} className="card card-hover p-6">
-                <div className="text-xs text-ink-subtle">{new Date(p.createdAt).toLocaleDateString(lang === 'uz' ? 'uz-UZ' : 'ru-RU')}</div>
+                <div className="text-xs text-ink-subtle">{formatDate(p.createdAt)}</div>
                 <h3 className="mt-2 font-heading text-lg font-bold leading-snug">{(lang === 'uz' && p.titleUz) || p.title}</h3>
                 {((lang === 'uz' && p.excerptUz) || p.excerpt) && (
                   <p className="mt-2 line-clamp-3 text-sm text-ink-muted">{(lang === 'uz' && p.excerptUz) || p.excerpt}</p>

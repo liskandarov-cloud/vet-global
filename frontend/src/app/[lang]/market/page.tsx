@@ -41,7 +41,7 @@ export default function MarketPage() {
     return (
       <div className="mx-auto max-w-md px-4 py-24 text-center">
         <BarChart3 size={40} className="mx-auto text-ink-subtle" />
-        <p className="mt-4 text-ink-muted">{tt('Аналитика рынка доступна поставщикам платформы.', 'Bozor tahlili platforma yetkazib beruvchilariga ochiq.')}</p>
+        <h1 className="mt-4 text-lg text-ink-muted">{tt('Аналитика рынка доступна поставщикам платформы.', 'Bozor tahlili platforma yetkazib beruvchilariga ochiq.')}</h1>
         <Link href="/login" className="btn-primary mt-6 inline-flex">{tt('Войти', 'Kirish')}</Link>
       </div>
     );

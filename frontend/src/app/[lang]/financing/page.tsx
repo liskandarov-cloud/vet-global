@@ -42,12 +42,14 @@ export default function FinancingPage() {
     return (
       <div className="mx-auto max-w-md px-4 py-24 text-center">
         <Wallet size={40} className="mx-auto text-ink-subtle" />
-        <p className="mt-4 text-ink-muted">{tt('Войдите, чтобы оформить финансирование закупок.', 'Xaridlarni moliyalashtirishni rasmiylashtirish uchun kiring.')}</p>
+        <h1 className="mt-4 text-lg text-ink-muted">{tt('Войдите, чтобы оформить финансирование закупок.', 'Xaridlarni moliyalashtirishni rasmiylashtirish uchun kiring.')}</h1>
         <Link href="/login" className="btn-primary mt-6 inline-flex">{tt('Войти', 'Kirish')}</Link>
       </div>
     );
   }
 
+  // Пока вход не проверен, данные не грузим: иначе без входа летел 401 на /financing/me.
+  if (!user) return null;
   return isAdmin ? <AdminFinancing /> : <BuyerFinancing />;
 }
 

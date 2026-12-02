@@ -130,7 +130,8 @@ export default function CartPage() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-24 text-center">
         <ShoppingBag size={48} className="mx-auto text-ink-subtle" />
-        <p className="mt-4 text-lg text-ink-muted">{t('cart.empty')}</p>
+        <h1 className="mt-4 font-heading text-2xl font-bold">{t('cart.title')}</h1>
+        <p className="mt-2 text-lg text-ink-muted">{t('cart.empty')}</p>
         <Link href="/catalog" className="btn-primary mt-6 inline-flex">{t('nav.catalog')}</Link>
       </div>
     );

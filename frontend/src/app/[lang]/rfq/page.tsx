@@ -29,7 +29,7 @@ export default function RfqPage() {
     return (
       <div className="mx-auto max-w-md px-4 py-24 text-center">
         <FileQuestion size={40} className="mx-auto text-ink-subtle" />
-        <p className="mt-4 text-ink-muted">{tt('Войдите, чтобы работать с запросами цен (RFQ).', 'Narx soʻrovlari (RFQ) bilan ishlash uchun kiring.')}</p>
+        <h1 className="mt-4 text-lg text-ink-muted">{tt('Войдите, чтобы работать с запросами цен (RFQ).', 'Narx soʻrovlari (RFQ) bilan ishlash uchun kiring.')}</h1>
         <Link href="/login" className="btn-primary mt-6 inline-flex">{tt('Войти', 'Kirish')}</Link>
       </div>
     );
@@ -45,7 +45,8 @@ export default function RfqPage() {
           {isSeller ? tt('Открытые запросы покупателей — предложите свою цену.', 'Xaridorlarning ochiq soʻrovlari — oʻz narxingizni taklif qiling.') : tt('Опишите потребность — поставщики предложат цены, вы выберете лучшую.', 'Ehtiyojni tavsiflang — yetkazib beruvchilar narx taklif qiladi, siz eng yaxshisini tanlaysiz.')}
         </p>
       </div>
-      {isSeller ? <SellerRfq /> : <BuyerRfq />}
+      {/* Пока вход не проверен, списки не грузим: иначе без входа летел 401 на /rfq/mine. */}
+      {user && (isSeller ? <SellerRfq /> : <BuyerRfq />)}
     </div>
   );
 }
