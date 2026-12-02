@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Yangilik · Новость",
+    "uz": "Savol-javoblar: VetHub haqida hammasi",
+    "ru": "Вопросы и ответы: всё о VetHub"
+  },
+  "uz": "❓ VetHub da savol-javoblar boʻlimi\nQanday toʻlash, yetkazib berish qanday ishlaydi, qanday hujjatlar olasiz, mahsulot nuqson bilan kelsa nima qilish kerak, VetPoints nima va yetkazib beruvchi qanday sotishni boshlaydi — 15 ta qisqa javob bir sahifada.",
+  "ru": "❓ На VetHub появился раздел «Вопросы и ответы»\nКак оплатить, как работает доставка, какие документы вы получите, что делать с недостатками товара, что такое VetPoints и как поставщику начать продавать — 15 коротких ответов на одной странице.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Oʻqish",
+      "url": "https://vethub.uz/uz/faq"
+    },
+    {
+      "text": "🇷🇺 Читать",
+      "url": "https://vethub.uz/faq"
+    }
+  ]
+}
