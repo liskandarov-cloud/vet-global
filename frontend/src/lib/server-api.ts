@@ -44,20 +44,27 @@ const TIMEOUT_MS = 7000;
 // главная всё равно запрашивают в браузере — от серверного кэша зависят только
 // первая отрисовка и то, что видят поисковики.
 export async function serverFetch<T = any>(path: string, revalidate = 3600): Promise<T | null> {
+  return (await serverFetchStatus<T>(path, revalidate)).data;
+}
+
+// То же, но отличает «такого нет» (API ответил 404) от «API недоступен» (null):
+// несуществующий товар должен отдавать 404, а не пустую страницу с кодом 200.
+export async function serverFetchStatus<T = any>(path: string, revalidate = 3600): Promise<{ data: T | null; missing: boolean }> {
   for (const base of candidates()) {
     try {
       const res = await fetch(`${base}${path}`, {
         next: { revalidate },
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
+      if (res.status === 404) return { data: null, missing: true };
       if (!res.ok) continue;
-      return (await res.json()) as T;
+      return { data: (await res.json()) as T, missing: false };
     } catch {
       // Пробуем следующего кандидата; если не осталось — вернём null,
       // и вызывающий код отдаст безопасное значение по умолчанию.
     }
   }
-  return null;
+  return { data: null, missing: false };
 }
 
 export const SITE_URL = process.env.SITE_URL ?? 'https://vethub.uz';

@@ -7,7 +7,7 @@ import { api } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 import { Category, Product } from '@/lib/types';
 import { ProductCard } from '@/components/ProductCard';
-import { ANIMALS } from '@/lib/product-facts';
+import { ANIMALS, latin } from '@/lib/product-facts';
 
 function CatalogInner() {
   const { t, tt, lang } = useI18n();
@@ -133,7 +133,7 @@ function CatalogInner() {
             <select className="input" value={manufacturer} onChange={(e) => setManufacturer(e.target.value)}>
               <option value="">{t('catalog.all')}</option>
               {facets.manufacturers.map((m) => (
-                <option key={m} value={m}>{m}</option>
+                <option key={m} value={m}>{lang === 'uz' ? latin(m) : m}</option>
               ))}
             </select>
           </div>

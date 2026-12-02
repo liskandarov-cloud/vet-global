@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { serverFetch } from '@/lib/server-api';
+import { formatDate } from '@/lib/utils';
 
 interface Post {
   title: string;
@@ -30,7 +31,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
       <Link href="/blog" className="btn-ghost mb-4"><ArrowLeft size={16} /> {uz ? 'Blog' : 'Блог'}</Link>
       <h1 className="font-heading text-3xl font-extrabold">{title}</h1>
       <div className="mt-2 text-sm text-ink-subtle">
-        {post.authorName} · {new Date(post.createdAt).toLocaleDateString(uz ? 'uz-UZ' : 'ru-RU')}
+        {post.authorName} · {formatDate(post.createdAt)}
       </div>
       {post.image && (
         // eslint-disable-next-line @next/next/no-img-element

@@ -32,7 +32,7 @@ export default function OrgPage() {
     return (
       <div className="mx-auto max-w-md px-4 py-24 text-center">
         <Building2 size={40} className="mx-auto text-ink-subtle" />
-        <p className="mt-4 text-ink-muted">{tt('Войдите, чтобы управлять организацией.', 'Tashkilotni boshqarish uchun kiring.')}</p>
+        <h1 className="mt-4 text-lg text-ink-muted">{tt('Войдите, чтобы управлять организацией.', 'Tashkilotni boshqarish uchun kiring.')}</h1>
         <Link href="/login" className="btn-primary mt-6 inline-flex">{tt('Войти', 'Kirish')}</Link>
       </div>
     );

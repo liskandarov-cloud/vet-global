@@ -15,3 +15,13 @@ export function setMoneyLang(lang: 'ru' | 'uz') {
 export function formatMoney(n: number, locale = 'ru-RU') {
   return `${Math.round(n).toLocaleString(locale)} ${moneyLang === 'uz' ? 'soʻm' : 'сум'}`;
 }
+
+// Дата по Ташкенту (UTC+5) как дд.мм.гггг — одинаково на сервере и в браузере.
+// toLocaleDateString('uz-UZ') рантайм Cloudflare и браузер форматируют по-разному
+// («01/12/2026» и «2026-12-01»): React видел расхождение HTML на /uz (ошибка #418)
+// и перерисовывал главную целиком.
+export function formatDate(iso: string | Date) {
+  const d = new Date(new Date(iso).getTime() + 5 * 3600_000);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${p(d.getUTCDate())}.${p(d.getUTCMonth() + 1)}.${d.getUTCFullYear()}`;
+}
