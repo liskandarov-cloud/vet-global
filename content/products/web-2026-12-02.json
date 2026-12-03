@@ -1,0 +1,69 @@
+{
+  "a3ac2404-c6b0-4a2f-b270-f5e7f6b39cfc": {
+    "_name": "Кеносан",
+    "_source": "drugs.com/vet/kenosan.html; europeancleaningjournal.com; Ecolab leaflet",
+    "activeSubstance": "Гидроксид натрия, пенообразующие ПАВ",
+    "form": "жидкий концентрат",
+    "description": "Ультращелочное пенное моющее средство для животноводческих помещений, оборудования инкубаториев и транспорта: пена хорошо держится на поверхности и глубоко очищает при низкой концентрации. Наносится пенной насадкой с холодной водой.\nФасовка: Канистра 5 л\nСтрана: Бельгия\nЦена: с НДС",
+    "descriptionUz": "Chorvachilik binolari, inkubator jihozlari va transport uchun ultra ishqoriy koʻpikli yuvish vositasi: koʻpik sirtda yaxshi turadi va past konsentratsiyada chuqur tozalaydi. Sovuq suv bilan koʻpik nasadkasi orqali qoʻllanadi.\nTarkibi: Natriy gidroksid, koʻpik hosil qiluvchi sirt-faol moddalar\nQadoq: Kanistra 5 l\nMamlakat: Belgiya\nNarx: QQS bilan"
+  },
+  "2c47506b-9d56-4af6-8376-6c1ba61d4c54": {
+    "_name": "Сид 2000",
+    "_source": "drugs.com/vet/cid-2000-can.html (этикетка Канады); thepoultrysite.com",
+    "activeSubstance": "Перекись водорода 20 %, надуксусная кислота 5 %, уксусная кислота",
+    "form": "жидкий концентрат",
+    "description": "Средство для очистки систем поения от биоплёнки и отложений на основе стабилизированной перекиси водорода и надуксусной кислоты.\nФасовка: Канистра 10 л\nСтрана: Бельгия\nЦена: с НДС",
+    "descriptionUz": "Barqarorlashtirilgan vodorod peroksidi va peroksisirka kislotasi asosida sugʻorish tizimlarini bioparda va choʻkmalardan tozalash vositasi.\nTarkibi: Vodorod peroksidi 20 %, peroksisirka kislotasi 5 %, sirka kislotasi\nQadoq: Kanistra 10 l\nMamlakat: Belgiya\nNarx: QQS bilan"
+  },
+  "4bd0264b-e2d0-42c0-8223-4b4a47d18ca3": {
+    "_name": "Intra Foamclenar",
+    "_source": "environmental-expert.com — Intracare BV, Intra Foam Cleaner",
+    "activeSubstance": "Едкая щёлочь, органические комплексообразователи, пенообразующие ПАВ",
+    "form": "жидкий концентрат",
+    "description": "Щелочное пенное моющее средство (Intra Foam Cleaner): мощная адгезия и глубокое проникающее очищающее действие.\nФасовка: Канистра 10 л\nСтрана: Нидерланды\nЦена: с НДС",
+    "descriptionUz": "Ishqoriy koʻpikli yuvish vositasi (Intra Foam Cleaner): kuchli adgeziya va chuqur kirib boruvchi tozalash taʼsiri.\nTarkibi: Oʻyuvchi ishqor, organik kompleks hosil qiluvchilar, koʻpik hosil qiluvchi sirt-faol moddalar\nQadoq: Kanistra 10 l\nMamlakat: Niderlandiya\nNarx: QQS bilan"
+  },
+  "eda2e99e-9e75-4b21-85cf-36aa3f9d5e04": {
+    "_name": "БиоЭквин ФТ",
+    "_source": "medicines.health.europa.eu (реестр ветпрепаратов ЕС); SPC VMD UK 3075785",
+    "activeSubstance": "Инактивированный вирус гриппа лошадей H3N8 (два штамма), столбнячный анатоксин",
+    "form": "суспензия для инъекций",
+    "description": "Вакцина против лошадиного гриппа и столбняка.\nПоказания: Активная иммунизация лошадей — снижение клинических признаков и выделения вируса при гриппе, предотвращение гибели от столбняка\nВведение: Внутримышечно\nХранение: +2…+8 °C (холодовая цепь)\nФасовка: 1 доза\nСтрана: Чехия\nЦена: с НДС",
+    "descriptionUz": "Otlar grippi va qoqsholga qarshi vaksina.\nKoʻrsatmalar: Otlarni faol immunlash — grippda klinik belgilar va virus ajralishini kamaytirish, qoqsholdan oʻlimning oldini olish\nTarkibi: Otlar grippining inaktivlangan H3N8 virusi (ikki shtamm), qoqshol anatoksini\nYuborish: Mushak ichiga\nSaqlash: +2…+8 °C (sovuq zanjir)\nQadoq: 1 doza\nMamlakat: Chexiya\nNarx: QQS bilan"
+  },
+  "0a3e1402-d4e6-4b5c-922f-7f6f1c02a26c": {
+    "_name": "Песторин Мормикс",
+    "_source": "medicines.health.europa.eu (реестр ветпрепаратов ЕС)",
+    "activeSubstance": "Живой вирус миксомы (штамм CAMP V-219), инактивированный вирус геморрагической болезни кроликов тип 1 (штамм CAMP V-351)",
+    "form": "лиофилизат и растворитель для суспензии для инъекций",
+    "description": "Вакцина против геморрагической болезни кроликов и миксоматоза.\nПоказания: Активная иммунизация кроликов против миксоматоза и вирусной геморрагической болезни (тип 1)\nВведение: Подкожно\nХранение: С соблюдением холодовой цепи\nФасовка: 1 доза\nСтрана: Чехия\nЦена: с НДС",
+    "descriptionUz": "Quyonlarning gemorragik kasalligi va miksomatozga qarshi vaksina.\nKoʻrsatmalar: Quyonlarni miksomatoz va virusli gemorragik kasallikka (1-tur) qarshi faol immunlash\nTarkibi: Tirik miksoma virusi (CAMP V-219 shtammi), quyonlar gemorragik kasalligining inaktivlangan virusi, 1-tur (CAMP V-351 shtammi)\nYuborish: Teri ostiga\nSaqlash: Sovuq zanjirga rioya qilgan holda saqlanadi\nQadoq: 1 doza\nMamlakat: Chexiya\nNarx: QQS bilan"
+  },
+  "86847cd6-3a40-4156-b874-0bef7968e391": {
+    "_name": "Биобос Респи 4",
+    "_source": "medicines.health.europa.eu (реестр ветпрепаратов ЕС) — BioBos Respi 4 (SPC LT/2/18/2479)",
+    "activeSubstance": "Инактивированные вирусы РС-инфекции (BRSV), парагриппа-3 (PI3) и вирусной диареи (BVDV) КРС, Mannheimia haemolytica серотип A1",
+    "form": "суспензия для инъекций",
+    "description": "Вакцина против инфекций дыхательных путей КРС.\nПоказания: Активная иммунизация КРС против респираторных инфекций, вызываемых BRSV, PI3, BVDV и Mannheimia haemolytica; иммунитет через 3 недели после вакцинации, длительность — 6 месяцев\nДоза: 2 мл\nСрок ожидания: 0 дней (мясо, молоко)\nХранение: С соблюдением холодовой цепи\nФасовка: 1 доза\nСтрана: Чехия\nЦена: с НДС",
+    "descriptionUz": "Qoramolning nafas yoʻllari infeksiyalariga qarshi vaksina.\nKoʻrsatmalar: Qoramolni BRSV, PI3, BVDV va Mannheimia haemolytica qoʻzgʻatadigan respirator infeksiyalarga qarshi faol immunlash; immunitet emlashdan 3 hafta keyin hosil boʻladi va 6 oy davom etadi\nTarkibi: Inaktivlangan BRSV, PI3, BVDV viruslari va Mannheimia haemolytica A1 serotipi\nDoza: 2 ml\nKutish muddati: 0 kun (goʻsht, sut)\nSaqlash: Sovuq zanjirga rioya qilgan holda saqlanadi\nQadoq: 1 doza\nMamlakat: Chexiya\nNarx: QQS bilan"
+  },
+  "953ec9b1-adff-4eb9-b2a2-d2b8f7c42e46": {
+    "_name": "Эстрофан 2 мл",
+    "_source": "medicines.health.europa.eu (реестр ветпрепаратов ЕС) — Oestrophan inj. ad us. vet. 0,25 mg/ml",
+    "activeSubstance": "Клопростенол 0,25 мг/мл (в виде клопростенола натрия)",
+    "form": "раствор для инъекций",
+    "descriptionUz": "Reproduktiv funksiyani tartibga solish uchun prostaglandin preparati.\nTarkibi: Kloprostenol 0,25 mg/ml (kloprostenol natriy shaklida)\nQadoq: 1 ampula\nMamlakat: Chexiya\nNarx: QQS bilan"
+  },
+  "04fc8462-0885-486a-998e-bb667711f2ab": {
+    "_name": "Интрамар ДС",
+    "_source": "medicines.health.europa.eu (реестр ветпрепаратов ЕС) — Intramar DC 600 mg",
+    "activeSubstance": "Клоксациллин 600 мг (в виде клоксациллина гемибензатина)",
+    "descriptionUz": "Quruq davr uchun mastitga qarshi shprislar.\nTarkibi: Kloksatsillin 600 mg (kloksatsillin gemibenzatin shaklida)\nQadoq: 1 shpris\nMamlakat: Chexiya\nNarx: QQS bilan"
+  },
+  "6f414fd2-24ed-4f10-83b0-d4023fbf197e": {
+    "_name": "Имулизин",
+    "_source": "medicines.health.europa.eu (реестр ветпрепаратов ЕС) — IMULYZIN (Bioveta)",
+    "activeSubstance": "Поликлональные иммуноглобулины КРС, лизин",
+    "descriptionUz": "Buzoqlarda nafas olish tizimi kasalliklari va diareyaga qarshi zardob.\nTarkibi: Qoramol poliklonal immunoglobulinlari, lizin\nQadoq: Ampula 100 ml\nMamlakat: Chexiya\nNarx: QQS bilan"
+  }
+}
