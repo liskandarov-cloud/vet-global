@@ -19,6 +19,7 @@ export interface AuthUser {
   vetPointsBalance: number;
   isVerified?: boolean;
   company?: string | null;
+  inn?: string | null;
   phone?: string;
 }
 

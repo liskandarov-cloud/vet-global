@@ -11,6 +11,7 @@ import { estimateParams, isComplete, totalWithDelivery, type DeliveryEstimate, t
 import { useI18n } from '@/lib/i18n';
 import { CITIES } from '@/lib/cities';
 import { formatMoney } from '@/lib/utils';
+import { usePlatformTerms } from '@/lib/platform-terms';
 
 export default function CartPage() {
   const { t, tt } = useI18n();
@@ -67,7 +68,8 @@ export default function CartPage() {
   }, [user]);
 
   const sum = subtotal();
-  const maxPoints = Math.min(user?.vetPointsBalance ?? 0, sum * 0.1);
+  const terms = usePlatformTerms();
+  const maxPoints = Math.min(user?.vetPointsBalance ?? 0, (sum * terms.vetPoints.maxSpendPercent) / 100);
   const pointsToUse = usePoints ? Math.floor(maxPoints) : 0;
 
   // Пересчёт доставки при смене способа, города или состава корзины.
@@ -184,6 +186,18 @@ export default function CartPage() {
                 <Link href="/login?next=/cart" className="btn-primary flex-1 justify-center">{tt('Войти', 'Kirish')}</Link>
                 <Link href="/register?next=/cart" className="btn-secondary flex-1 justify-center">{tt('Регистрация', 'Roʻyxatdan oʻtish')}</Link>
               </div>
+            </div>
+          )}
+
+          {/* Счёт и счёт-фактура выписываются на юрлицо: без ИНН продавец не
+              выпишет ЭСФ, а покупатель узнал бы об этом уже после оплаты. */}
+          {user && user.role === 'BUYER' && counterparties.length === 0 && (
+            <div className={`rounded-xl border p-3 text-sm ${user.inn ? 'border-slate-200' : 'border-amber-200 bg-amber-50/70 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200'}`}>
+              <div className="font-medium">{tt('Счёт и счёт-фактура — на', 'Hisob va hisob-faktura oluvchisi:')} {user.company || user.fullName}{user.inn ? `, ${tt('ИНН', 'STIR')} ${user.inn}` : ''}</div>
+              {!user.inn && (
+                <p className="mt-1">{tt('Укажите ИНН компании — без него поставщик не сможет выписать счёт-фактуру (ЭСФ).', 'Kompaniya STIR ini koʻrsating — usiz yetkazib beruvchi hisob-faktura (EHF) yoza olmaydi.')}</p>
+              )}
+              <Link href="/dashboard" className="mt-1 inline-block text-xs font-medium text-teal-700 hover:underline">{tt('Добавить юрлицо с реквизитами', 'Rekvizitli yuridik shaxs qoʻshish')} →</Link>
             </div>
           )}
 
@@ -352,7 +366,7 @@ export default function CartPage() {
           </button>
           <div className="flex items-center justify-center gap-4 text-xs text-ink-subtle">
             <span className="flex items-center gap-1"><ShieldCheck size={13} className="text-teal-700" /> {tt('Безопасно', 'Xavfsiz')}</span>
-            <span className="flex items-center gap-1"><FileText size={13} className="text-teal-700" /> {tt('Счёт PDF', 'PDF hisob-faktura')}</span>
+            <span className="flex items-center gap-1"><FileText size={13} className="text-teal-700" /> {tt('Счёт на оплату PDF', 'Toʻlov hisobi PDF')}</span>
           </div>
         </div>
       </div>

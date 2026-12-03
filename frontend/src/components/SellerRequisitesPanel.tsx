@@ -41,7 +41,7 @@ export function SellerRequisitesPanel() {
     setSaving(true);
     try {
       await api.patch('/users/me', form);
-      toast.success(tt('Реквизиты сохранены — попадут в счёт', 'Rekvizitlar saqlandi — hisob-fakturaga tushadi'));
+      toast.success(tt('Реквизиты сохранены — попадут в счёт', 'Rekvizitlar saqlandi — toʻlov hisobiga tushadi'));
     } catch (e: any) {
       toast.error(e?.response?.data?.message ?? tt('Ошибка', 'Xatolik'));
     } finally { setSaving(false); }
@@ -53,7 +53,7 @@ export function SellerRequisitesPanel() {
     <div className="mt-6 max-w-xl">
       <div className="mb-3 flex items-center gap-2 text-sm text-ink-muted">
         <Building2 size={16} className="text-teal-700" />
-        {tt('Эти данные подставляются в счёт на оплату (PDF).', 'Bu maʼlumotlar toʻlov hisob-fakturasiga (PDF) qoʻyiladi.')}
+        {tt('Эти данные подставляются в счёт на оплату (PDF).', 'Bu maʼlumotlar toʻlov hisobiga (PDF) qoʻyiladi.')}
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="sm:col-span-2">
@@ -78,7 +78,7 @@ export function SellerRequisitesPanel() {
         </div>
         <label className="flex items-center gap-2 text-sm sm:col-span-2">
           <input type="checkbox" checked={form.vatPayer} onChange={(e) => upd('vatPayer', e.target.checked)} className="h-4 w-4 accent-teal-600" />
-          {tt('Плательщик НДС (ҚҚС 12%) — показывать в счёте', 'QQS toʻlovchisi (12%) — hisob-fakturada koʻrsatish')}
+          {tt('Плательщик НДС (ҚҚС 12%) — показывать в счёте', 'QQS toʻlovchisi (12%) — hisobda koʻrsatish')}
         </label>
       </div>
       <button className="btn-primary mt-4" disabled={saving} onClick={save}>

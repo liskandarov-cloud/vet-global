@@ -17,6 +17,7 @@ import { formatMoney } from '@/lib/utils';
 import { PROVIDER_LABEL, usePayProviders } from '@/lib/pay-providers';
 import { ReconciliationButton } from '@/components/ReconciliationButton';
 import { useI18n } from '@/lib/i18n';
+import { usePlatformTerms } from '@/lib/platform-terms';
 
 interface Order {
   id: string;
@@ -44,6 +45,7 @@ function BuyerContent() {
   const { user } = useAuth();
   const addToCart = useCart((s) => s.add);
   const providers = usePayProviders();
+  const points = usePlatformTerms().vetPoints;
   const [orders, setOrders] = useState<Order[]>([]);
   const [txs, setTxs] = useState<Tx[]>([]);
   const [stats, setStats] = useState<any>(null);
@@ -89,7 +91,7 @@ function BuyerContent() {
       (data, filename) => downloadBlob(data as BlobPart, filename, 'application/pdf'),
     );
     if (count > 1) {
-      toast.success(tt(`Счетов по заказу: ${count} — по одному от каждого поставщика`, `Buyurtma boʻyicha hisob-fakturalar: ${count}`));
+      toast.success(tt(`Счетов по заказу: ${count} — по одному от каждого поставщика`, `Buyurtma boʻyicha toʻlov hisoblari: ${count} — har bir yetkazib beruvchidan bittadan`));
     }
   };
 
@@ -127,8 +129,11 @@ function BuyerContent() {
         <StatCard label={tt('Заказов', 'Buyurtmalar')} value={String(stats?.ordersCount ?? orders.length)} icon={Package} />
       </div>
       <p className="mt-2 text-xs text-ink-subtle">
-        {tt('VetPoints — кэшбэк 1% от суммы заказа. Баллы начисляются на баланс, когда заказ переходит в статус «Доставлен», и их можно потратить на следующие покупки (до 10% суммы).',
-            'VetPoints — buyurtma summasidan 1% keshbek. Ballar buyurtma «Yetkazilgan» holatiga oʻtganda hisoblanadi va keyingi xaridlarga sarflash mumkin (summaning 10% gacha).')}
+        {tt(`VetPoints — кэшбэк ${points.earnPercent}% от суммы заказа. Баллы начисляются на баланс, когда заказ переходит в статус «Доставлен».`,
+            `VetPoints — buyurtma summasidan ${points.earnPercent}% keshbek. Ballar buyurtma «Yetkazilgan» holatiga oʻtganda hisoblanadi.`)}{' '}
+        {points.maxSpendPercent > 0
+          ? tt(`Их можно потратить на следующие покупки (до ${points.maxSpendPercent}% суммы).`, `Ularni keyingi xaridlarga sarflash mumkin (summaning ${points.maxSpendPercent}% gacha).`)
+          : tt('Пока площадка не берёт комиссию с поставщиков, оплата баллами приостановлена — баллы копятся и сохраняются.', 'Platforma yetkazib beruvchilardan komissiya olmayotgan davrda ballar bilan toʻlash toʻxtatilgan — ballar yigʻiladi va saqlanadi.')}
       </p>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
@@ -206,7 +211,7 @@ function BuyerContent() {
                     <PayControl providers={providers ?? []} onPay={(provider) => pay(o.id, provider)} />
                   ) : null}
                   <button className="btn-ghost !px-2 !py-1" onClick={() => repeat(o)} title={tt('Повторить', 'Takrorlash')}><RotateCcw size={15} /></button>
-                  <button className="btn-ghost !px-2 !py-1" onClick={() => invoice(o)} title={tt('Счёт PDF', 'Hisob-faktura PDF')}><FileText size={15} /></button>
+                  <button className="btn-ghost !px-2 !py-1" onClick={() => invoice(o)} title={tt('Счёт на оплату PDF', 'Toʻlov hisobi PDF')}><FileText size={15} /></button>
                 </td>
               </tr>
             ))}

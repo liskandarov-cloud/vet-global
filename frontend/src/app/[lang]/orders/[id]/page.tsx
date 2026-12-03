@@ -5,7 +5,7 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import {
   ArrowLeft, FileText, CheckCircle2, Clock, Truck, Package, CreditCard,
-  ShieldCheck, XCircle, MapPin, RefreshCw, CalendarClock,
+  ShieldCheck, XCircle, MapPin, RefreshCw, CalendarClock, Building2,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
@@ -153,7 +153,7 @@ function OrderContent() {
       (data, filename) => downloadBlob(data as BlobPart, filename, 'application/pdf'),
     );
     if (count > 1) {
-      toast.success(tt(`Счетов по заказу: ${count} — по одному от каждого поставщика`, `Buyurtma boʻyicha hisob-fakturalar: ${count}`));
+      toast.success(tt(`Счетов по заказу: ${count} — по одному от каждого поставщика`, `Buyurtma boʻyicha toʻlov hisoblari: ${count} — har bir yetkazib beruvchidan bittadan`));
     }
   };
   // Счёт одного продавца — для блока оплаты. Поставщик один — без sellerId:
@@ -311,9 +311,37 @@ function OrderContent() {
             </div>
           )}
 
+          {/* Реквизиты покупателя: по ним продавец выписывает счёт-фактуру (ЭСФ)
+              в своей системе ЭДО, а покупатель видит, на кого выпишут документы. */}
+          {order.buyerRequisites && (
+            <div className="card p-4 text-sm">
+              <div className="mb-1 flex items-center gap-2 font-medium"><Building2 size={15} /> {tt('Покупатель', 'Xaridor')}</div>
+              <div className="font-medium">{order.buyerRequisites.company}</div>
+              {order.buyerRequisites.inn ? (
+                <div className="text-ink-muted">{tt('ИНН', 'STIR')}: <span className="font-medium text-ink">{order.buyerRequisites.inn}</span></div>
+              ) : (
+                <div className="text-amber-700 dark:text-amber-300">
+                  {isSeller
+                    ? tt('ИНН не указан — запросите его у покупателя для счёта-фактуры', 'STIR koʻrsatilmagan — hisob-faktura uchun uni xaridordan soʻrang')
+                    : tt('ИНН не указан — добавьте юрлицо в кабинете, чтобы получить счёт-фактуру', 'STIR koʻrsatilmagan — hisob-faktura olish uchun kabinetda yuridik shaxs qoʻshing')}
+                </div>
+              )}
+              {order.buyerRequisites.address && <div className="text-ink-muted">{order.buyerRequisites.address}</div>}
+              {(order.buyerRequisites.bankAccount || order.buyerRequisites.mfo) && (
+                <div className="text-ink-muted">
+                  {[
+                    order.buyerRequisites.bankAccount && `${tt('Р/с', 'H/r')} ${order.buyerRequisites.bankAccount}`,
+                    order.buyerRequisites.mfo && `${tt('МФО', 'MFO')} ${order.buyerRequisites.mfo}`,
+                  ].filter(Boolean).join(' · ')}
+                </div>
+              )}
+              <div className="mt-1 text-ink-subtle">{order.buyerName}{order.buyerPhone ? ` · ${order.buyerPhone}` : ''}</div>
+            </div>
+          )}
+
           <div className="card p-4 text-sm">
             <div className="mb-2 flex items-center justify-between">
-              <span className="flex items-center gap-2 font-medium"><FileText size={15} /> {tt('Счёт', 'Hisob-faktura')}</span>
+              <span className="flex items-center gap-2 font-medium"><FileText size={15} /> {tt('Счёт на оплату', 'Toʻlov hisobi')}</span>
               <button className="btn-ghost !px-2 !py-1 text-xs text-teal-700" onClick={invoice}>{tt('Скачать PDF', 'PDF yuklab olish')}</button>
             </div>
             {(order.invoices ?? []).map((inv: any) => (
