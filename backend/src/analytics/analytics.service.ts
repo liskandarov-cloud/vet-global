@@ -4,6 +4,7 @@ import { OrderStatus, PaymentStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { BillingBucket, SellerBilling, billingBucket, sellerBilling, settlement } from './billing';
 import { round2 } from '../common/pricing';
+import { platformTerms, type PlatformTerms } from '../common/platform-terms';
 
 // Отменённый заказ не выручка. Фильтр один для всех отчётов: раньше его не было
 // вовсе, и отмены попадали и в GMV, и в комиссию, и в выплаты продавцам.
@@ -11,7 +12,7 @@ const NOT_CANCELLED = { status: { not: OrderStatus.CANCELLED } } as const;
 
 @Injectable()
 export class AnalyticsService {
-  private readonly commissionPct: number;
+  private readonly terms: PlatformTerms;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -19,7 +20,7 @@ export class AnalyticsService {
   ) {
     // Через ConfigService, как в orders и rfq: раньше здесь читался
     // process.env напрямую, в обход общей настройки приложения.
-    this.commissionPct = Number(config.get('PLATFORM_COMMISSION_PERCENT') ?? 12);
+    this.terms = platformTerms((k) => config.get<string>(k));
   }
 
   // ── Admin: platform-wide summary (GMV, commission, top sellers) ──
@@ -165,7 +166,8 @@ export class AnalyticsService {
       inProgress: sum(rows.map((r) => r.inProgress)),
     };
 
-    return { commissionPercent: this.commissionPct, rows, totals };
+    const { percent, base, discount } = this.terms.commission;
+    return { commissionPercent: percent, commissionBase: base, commissionDiscount: discount, rows, totals };
   }
 
   // ── Seller dashboard ──

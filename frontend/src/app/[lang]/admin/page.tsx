@@ -200,7 +200,12 @@ function AdminContent() {
       {tab === 'billing' && (
         <div className="mt-6">
           <div className="mb-4 flex items-center justify-between">
-            <div className="text-sm text-ink-muted">{tt('Комиссия платформы', 'Platforma komissiyasi')}: <b>{billing?.commissionPercent ?? 12}%</b></div>
+            <div className="text-sm text-ink-muted">
+              {tt('Комиссия платформы', 'Platforma komissiyasi')}: <b>{billing?.commissionPercent ?? 0}%</b>
+              {billing?.commissionDiscount > 0 && (
+                <> · {tt(`по оферте ${billing.commissionBase}%, скидка периода запуска ${billing.commissionDiscount}%`, `oferta boʻyicha ${billing.commissionBase}%, ishga tushirish chegirmasi ${billing.commissionDiscount}%`)}</>
+              )}
+            </div>
             <button className="btn-secondary" onClick={exportBilling}><Download size={16} /> Excel</button>
           </div>
           <div className="overflow-x-auto">

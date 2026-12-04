@@ -6,6 +6,7 @@ import { syncOwnerOfferStock } from '../offers/product-aggregates';
 import { CreateRfqDto, QuoteDto } from './dto/rfq.dto';
 import { AuthUser } from '../common/decorators/current-user.decorator';
 import { percentOf } from '../common/pricing';
+import { platformTerms } from '../common/platform-terms';
 import { canSell, SELLABLE_SELLER } from '../common/visibility';
 import { approvalFor } from '../orders/approval';
 import { AlertsService } from '../alerts/alerts.service';
@@ -24,8 +25,9 @@ export class RfqService {
     private readonly notifications: NotificationsService,
   ) {
     // Те же ставки, что и у обычного заказа — сделка по тендеру ничем не отличается.
-    this.commissionPct = Number(config.get('PLATFORM_COMMISSION_PERCENT') ?? 12);
-    this.earnPct = Number(config.get('VETPOINTS_EARN_PERCENT') ?? 1);
+    const terms = platformTerms((k) => config.get<string>(k));
+    this.commissionPct = terms.commission.percent;
+    this.earnPct = terms.vetPoints.earnPercent;
   }
 
   async create(dto: CreateRfqDto, user: AuthUser) {

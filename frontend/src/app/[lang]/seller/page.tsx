@@ -13,6 +13,7 @@ import { SellerTariffsPanel } from '@/components/SellerTariffsPanel';
 import { SellerImportPanel } from '@/components/SellerImportPanel';
 import { SellerBulkPhotos } from '@/components/SellerBulkPhotos';
 import { SellerRequisitesPanel } from '@/components/SellerRequisitesPanel';
+import { CommissionBadge } from '@/components/CommissionBadge';
 import { ProfilePanel } from '@/components/ProfilePanel';
 import { TopProductsBar, WeeklyBars } from '@/components/Charts';
 import { Category, Product } from '@/lib/types';
@@ -222,6 +223,8 @@ function SellerContent() {
           <button className="btn-secondary mt-3" onClick={() => setTab('profile')}>{tt('Загрузить лицензию', 'Litsenziyani yuklash')}</button>
         </div>
       )}
+
+      <CommissionBadge />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard label={tt('Оборот', 'Aylanma')} value={formatMoney(stats?.revenue ?? 0)} accent icon={TrendingUp} />

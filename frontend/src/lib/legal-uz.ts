@@ -99,6 +99,7 @@ export const LEGAL_SECTIONS_UZ: Record<LegalDocKey, { h: string; p: string[] }[]
       p: [
         'Yetkazib berilgan buyurtmalar uchun xaridorga keyingi buyurtmalarning bir qismini toʻlash mumkin boʻlgan VetPoints bonus ballari hisoblanadi. Hisoblash miqdori va ballar bilan toʻlash chegarasi Platformada koʻrsatilgan; ushbu tahrir sanasida — buyurtma summasining 1 % i va keyingi buyurtma summasining 10 % idan koʻp emas. Ballar pul mablagʻi hisoblanmaydi, pulga almashtirilmaydi, boshqa shaxslarga berilmaydi va hisob qaydnomasi oʻchirilganda bekor qilinadi.',
         'Operator ballarni hisoblash va hisobdan chiqarish qoidalarini kamida 14 kun oldin Platformada xabar berib oʻzgartirishga haqli. Oʻzgarishdan oldin hisoblangan ballar saqlanadi.',
+        'Operator sotuvchilardan mukofot olmayotgan davrda (Platformani ishga tushirish davri) buyurtmalarni ballar bilan toʻlash toʻxtatiladi: ballar hisoblanadi va saqlanadi, ularni ushbu davr tugaganidan keyin ishlatish mumkin boʻladi. Hisobdan chiqarish qayta tiklanishi haqida Operator Platformada xabar beradi.',
       ],
     },
     {
@@ -286,6 +287,7 @@ export const LEGAL_SECTIONS_UZ: Record<LegalDocKey, { h: string; p: string[] }[]
         'Mukofot buyurtmadagi tovarlar qiymatining (yetkazib berish narxisiz) 12 % ini tashkil etadi va xaridor VetPoints ballarini hisobdan chiqarishidan oldingi summadan hisoblanadi.',
         'VetPoints ballari hisobiga chegirmani Operator taqdim etadi: onlayn toʻlovda Sotuvchi tovarlar qiymatini hisobdan chiqarilgan ballarni hisobga olmagan holda oladi, oʻtkazma orqali toʻlovda esa hisobdan chiqarilgan ballar summasi Operator mukofoti hisobiga oʻtkaziladi.',
         'Operator Sotuvchini kamida 30 kun oldin xabardor qilib, mukofot miqdorini oʻzgartirishga haqli. Yangi miqdor oʻzgarish kuchga kirgandan keyin rasmiylashtirilgan buyurtmalarga qoʻllaniladi.',
+        'Platformani ishga tushirish davrida Operator Sotuvchiga mukofotga 100 % chegirma beradi: Platforma ishga tushganidan boshlab chegirma bekor qilinguniga qadar rasmiylashtirilgan buyurtmalar boʻyicha mukofot hisoblanmaydi, mukofot boʻyicha agent hisobotlari, dalolatnomalar va hisob-fakturalar taqdim etilmaydi. Bu davrda buyurtmalarni VetPoints ballari bilan toʻlash toʻxtatiladi. Chegirma bekor qilinishi haqida Operator Sotuvchini kamida 30 kun oldin xabardor qiladi; bekor qilingandan keyin mukofot faqat undan keyin rasmiylashtirilgan buyurtmalar boʻyicha hisoblanadi.',
       ],
     },
     {

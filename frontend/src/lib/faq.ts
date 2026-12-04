@@ -34,8 +34,8 @@ export const FAQ_BUYERS: FaqItem[] = [
   {
     q: ['Как оплатить заказ?', 'Buyurtmani qanday toʻlash mumkin?'],
     a: [
-      'Переводом из банк-клиента напрямую на расчётный счёт поставщика. На странице заказа — реквизиты, сумма с НДС, готовое назначение платежа и счёт PDF. Оплатили — приложите платёжку, поставщик подтвердит поступление.',
-      'Bank-mijoz orqali toʻgʻridan-toʻgʻri yetkazib beruvchining hisob raqamiga oʻtkazma bilan. Buyurtma sahifasida — rekvizitlar, QQS bilan summa, tayyor toʻlov maqsadi va PDF hisob. Toʻlagach, toʻlov topshiriqnomasini biriktiring — yetkazib beruvchi tushumni tasdiqlaydi.',
+      'Переводом из банк-клиента напрямую на расчётный счёт поставщика. На странице заказа — реквизиты, сумма (с НДС, если поставщик его плательщик), готовое назначение платежа и счёт на оплату в PDF. Оплатили — приложите платёжку, поставщик подтвердит поступление.',
+      'Bank-mijoz orqali toʻgʻridan-toʻgʻri yetkazib beruvchining hisob raqamiga oʻtkazma bilan. Buyurtma sahifasida — rekvizitlar, summa (yetkazib beruvchi QQS toʻlovchisi boʻlsa, QQS bilan), tayyor toʻlov maqsadi va PDF toʻlov hisobi. Toʻlagach, toʻlov topshiriqnomasini biriktiring — yetkazib beruvchi tushumni tasdiqlaydi.',
     ],
     link: { href: PAY, label: MORE },
   },
@@ -56,8 +56,8 @@ export const FAQ_BUYERS: FaqItem[] = [
   {
     q: ['Какие документы я получу?', 'Qanday hujjatlar olaman?'],
     a: [
-      'Счёт на оплату — сразу на странице заказа. Счёт-фактуру, акт, накладную или договор поставщик прикладывает к заказу: вы получаете уведомление и скачиваете документы там же. Файлы видят только участники заказа.',
-      'Toʻlov hisobi — darhol buyurtma sahifasida. Hisob-faktura, dalolatnoma, yuk xati yoki shartnomani yetkazib beruvchi buyurtmaga biriktiradi: sizga xabar keladi va hujjatlarni oʻsha yerdan yuklab olasiz. Fayllarni faqat buyurtma ishtirokchilari koʻradi.',
+      'Счёт на оплату (PDF) — сразу на странице заказа, на ваше юрлицо и ИНН. Счёт-фактуру (ЭСФ) поставщик выписывает на ИНН вашей компании в своей системе электронного документооборота (Didox, Faktura.uz и др.): вы подписываете её там же ЭЦП, а копию поставщик прикладывает к заказу вместе с актом, накладной или договором — вы получаете уведомление. Чтобы документы выписали без задержек, до оформления заказа добавьте в кабинете юрлицо с ИНН. Файлы видят только участники заказа.',
+      'Toʻlov hisobi (PDF) — darhol buyurtma sahifasida, yuridik shaxsingiz va STIR ingizga. Hisob-fakturani (EHF) yetkazib beruvchi kompaniyangiz STIR iga oʻzining elektron hujjat aylanishi tizimida (Didox, Faktura.uz va boshqalar) yozadi: siz uni oʻsha yerda ERI bilan imzolaysiz, nusxasini esa yetkazib beruvchi dalolatnoma, yuk xati yoki shartnoma bilan birga buyurtmaga biriktiradi — sizga xabar keladi. Hujjatlar kechikmasligi uchun buyurtma berishdan oldin kabinetda STIR li yuridik shaxsni qoʻshing. Fayllarni faqat buyurtma ishtirokchilari koʻradi.',
     ],
   },
   {
@@ -78,8 +78,8 @@ export const FAQ_BUYERS: FaqItem[] = [
   {
     q: ['Что такое VetPoints?', 'VetPoints nima?'],
     a: [
-      'Бонусные баллы за доставленные заказы: сейчас 1 % от суммы заказа. Ими можно оплатить до 10 % следующего заказа. Баллы не обмениваются на деньги и не передаются другим лицам.',
-      'Yetkazilgan buyurtmalar uchun bonus ballar: hozir buyurtma summasining 1 %. Ular bilan keyingi buyurtmaning 10 % gacha qismini toʻlash mumkin. Ballar pulga almashtirilmaydi va boshqa shaxslarga berilmaydi.',
+      'Бонусные баллы за доставленные заказы: сейчас 1 % от суммы заказа. Пока площадка не берёт комиссию с поставщиков, оплата баллами приостановлена — баллы копятся и сохраняются, а после окончания бесплатного периода ими можно будет оплатить до 10 % заказа. Баллы не обмениваются на деньги и не передаются другим лицам.',
+      'Yetkazilgan buyurtmalar uchun bonus ballar: hozir buyurtma summasining 1 %. Platforma yetkazib beruvchilardan komissiya olmayotgan davrda ballar bilan toʻlash toʻxtatilgan — ballar yigʻiladi va saqlanadi, bepul davr tugagach esa ular bilan buyurtmaning 10 % gacha qismini toʻlash mumkin boʻladi. Ballar pulga almashtirilmaydi va boshqa shaxslarga berilmaydi.',
     ],
   },
   {
@@ -115,10 +115,17 @@ export const FAQ_SELLERS: FaqItem[] = [
     ],
   },
   {
+    q: ['Кто выписывает покупателю счёт-фактуру?', 'Xaridorga hisob-fakturani kim yozadi?'],
+    a: [
+      'Вы, как продавец, — в своей системе электронного документооборота (Didox, Faktura.uz и др.), на ИНН покупателя из блока «Покупатель» в карточке заказа. Счёт на оплату площадка формирует сама по вашим реквизитам с вкладки «Реквизиты»; если вы плательщик НДС, отметьте это — в счёте будет выделен НДС 12 %. Копию ЭСФ, акт и накладную приложите к заказу в разделе «Документы сделки».',
+      'Siz, sotuvchi sifatida, — oʻz elektron hujjat aylanishi tizimingizda (Didox, Faktura.uz va boshqalar), buyurtma kartasidagi «Xaridor» blokida koʻrsatilgan xaridor STIR iga. Toʻlov hisobini platforma «Rekvizitlar» boʻlimidagi rekvizitlaringiz boʻyicha oʻzi tuzadi; QQS toʻlovchisi boʻlsangiz, buni belgilang — hisobda QQS 12 % ajratib koʻrsatiladi. EHF nusxasi, dalolatnoma va yuk xatini «Bitim hujjatlari» boʻlimida buyurtmaga biriktiring.',
+    ],
+  },
+  {
     q: ['Сколько стоит размещение?', 'Joylashtirish qancha turadi?'],
     a: [
-      'Условия работы и вознаграждение площадки описаны в Оферте для продавцов.',
-      'Ish shartlari va maydoncha mukofoti Sotuvchilar uchun ofertada koʻrsatilgan.',
+      'Сейчас бесплатно. По Оферте для продавцов комиссия площадки — 12 % от стоимости товаров без доставки, но на период запуска действует скидка 100 %: комиссия не начисляется ни по одному заказу, счета на неё не выставляются. Об окончании скидки предупредим минимум за 30 дней.',
+      'Hozir bepul. Sotuvchilar uchun ofertaga koʻra platforma komissiyasi — yetkazib berishsiz tovarlar qiymatining 12 % i, lekin ishga tushirish davrida 100 % chegirma amal qiladi: hech bir buyurtma boʻyicha komissiya hisoblanmaydi va unga hisob chiqarilmaydi. Chegirma tugashi haqida kamida 30 kun oldin ogohlantiramiz.',
     ],
     link: { href: '/legal/sellers', label: ['Оферта для продавцов', 'Sotuvchilar uchun oferta'] },
   },

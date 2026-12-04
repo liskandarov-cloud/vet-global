@@ -263,6 +263,13 @@ export default function HomeView({ initial }: { initial?: HomeData }) {
               <Link href="/register" className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-teal-700 transition-transform hover:-translate-y-0.5">{tt('Создать аккаунт', 'Hisob yaratish')}</Link>
               <Link href="/catalog" className="inline-flex items-center gap-2 rounded-lg border border-white/40 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10">{tt('В каталог', 'Katalogga')}</Link>
             </div>
+            {/* Ставка — как в оферте и FAQ; при отмене скидки меняется вместе с ними (backend/src/common/platform-terms.ts). */}
+            <p className="mt-6 text-sm text-white/90">
+              {tt('Поставщикам: размещение и продажи бесплатно — комиссия ', 'Yetkazib beruvchilar uchun: joylashtirish va savdo bepul — komissiya ')}
+              <s className="opacity-70">12 %</s> <b>0 %</b>
+              {tt(' на период запуска. ', ' ishga tushirish davrida. ')}
+              <Link href="/blog/kak-prodavat-na-vethub-instruktsiya-dlya-postavschikov-vetpreparatov" className="font-semibold underline underline-offset-2">{tt('Как начать продавать', 'Qanday sotishni boshlash')} →</Link>
+            </p>
           </div>
         </div>
       </section>

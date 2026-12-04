@@ -46,6 +46,8 @@ jobs:
       JWT_SECRET: ci-secret-at-least-32-characters-long!!
       JWT_EXPIRES_IN: 7d
       PLATFORM_COMMISSION_PERCENT: '12'
+      # Прод работает со скидкой 100 % (комиссия 0); тесты проверяют расчёт с полной ставкой.
+      PLATFORM_COMMISSION_DISCOUNT_PERCENT: '0'
       VETPOINTS_EARN_PERCENT: '1'
       VETPOINTS_MAX_SPEND_PERCENT: '10'
       PAYMENTS_MODE: mock

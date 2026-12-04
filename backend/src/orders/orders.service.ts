@@ -48,6 +48,7 @@ import { pickBestOffer } from '../offers/best-offer';
 import { fmt, orderCancelledAlert, shortId, statusText, tt } from '../alerts/text';
 import { reconcile, ReconEntry } from './reconciliation';
 import { ExcelService } from '../documents/excel.service';
+import { platformTerms } from '../common/platform-terms';
 
 @Injectable()
 export class OrdersService {
@@ -66,9 +67,10 @@ export class OrdersService {
     private readonly release: OrderReleaseService,
     private readonly excel: ExcelService,
   ) {
-    this.commissionPct = Number(config.get('PLATFORM_COMMISSION_PERCENT') ?? 12);
-    this.earnPct = Number(config.get('VETPOINTS_EARN_PERCENT') ?? 1);
-    this.maxSpendPct = Number(config.get('VETPOINTS_MAX_SPEND_PERCENT') ?? 10);
+    const terms = platformTerms((k) => config.get<string>(k));
+    this.commissionPct = terms.commission.percent;
+    this.earnPct = terms.vetPoints.earnPercent;
+    this.maxSpendPct = terms.vetPoints.maxSpendPercent;
   }
 
   async create(dto: CreateOrderDto, user?: AuthUser) {
@@ -560,10 +562,29 @@ export class OrdersService {
     // Владелец и управляющий организации открывают её заказы: согласовывать
     // заказ, не видя его позиций, — согласовывать вслепую.
     if (user.role === UserRole.BUYER && order.buyerId !== user.id && order.orgId && (await this.isOrgManager(user.id, order.orgId))) {
-      return this.forViewer(order, user);
+      return { ...this.forViewer(order, user), buyerRequisites: await this.buyerRequisites(order) };
     }
     this.assertAccess(order, user);
-    return this.forViewer(order, user);
+    return { ...this.forViewer(order, user), buyerRequisites: await this.buyerRequisites(order) };
+  }
+
+  // Реквизиты покупателя для счёта и счёта-фактуры (ЭСФ): юрлицо, выбранное при
+  // оформлении, иначе компания и ИНН из профиля. Продавец выписывает ЭСФ в своей
+  // системе ЭДО на ИНН покупателя — раньше в заказе он видел только имя и телефон.
+  private async buyerRequisites(order: { counterpartyId: string | null; buyerId: string | null; buyerCompany: string | null; buyerName: string }) {
+    const [cp, u] = await Promise.all([
+      order.counterpartyId
+        ? this.prisma.counterparty.findUnique({ where: { id: order.counterpartyId }, select: { name: true, inn: true, address: true, bankAccount: true, mfo: true } })
+        : null,
+      order.buyerId ? this.prisma.user.findUnique({ where: { id: order.buyerId }, select: { company: true, inn: true } }) : null,
+    ]);
+    return {
+      company: cp?.name || order.buyerCompany || u?.company || order.buyerName,
+      inn: cp?.inn || u?.inn || null,
+      address: cp?.address || null,
+      bankAccount: cp?.bankAccount || null,
+      mfo: cp?.mfo || null,
+    };
   }
 
   private async isOrgManager(userId: string, orgId: string): Promise<boolean> {
@@ -1090,6 +1111,7 @@ export class OrdersService {
       },
     });
 
+    const buyer = await this.buyerRequisites(order);
     const buffer = await this.pdf.invoice({
       number,
       date: order.createdAt,
@@ -1103,7 +1125,8 @@ export class OrdersService {
       },
       buyer: {
         name: order.buyerName,
-        company: order.buyerCompany,
+        company: buyer.company,
+        inn: buyer.inn,
         phone: order.buyerPhone,
       },
       items: part.items.map((it) => ({
