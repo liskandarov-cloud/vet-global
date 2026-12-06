@@ -49,6 +49,14 @@ export const UZ_MESSAGES: Record<string, string> = {
     'Holatni koʻrsating',
   'Оплата уже отмечена':
     'Toʻlov allaqachon belgilangan',
+  'Оплата не отмечена':
+    'Toʻlov belgilanmagan',
+  'Заказ отменён — отметку об оплате снять нельзя':
+    'Buyurtma bekor qilingan — toʻlov belgisini olib boʻlmaydi',
+  'Отметку об оплате можно снять в течение суток — дальше напишите в поддержку площадки':
+    'Toʻlov belgisini bir kun ichida olib tashlash mumkin — keyin platforma yordam xizmatiga yozing',
+  'Отметка уже снята — обновите страницу':
+    'Belgi allaqachon olib tashlangan — sahifani yangilang',
   'Неверная дата оплаты':
     'Toʻlov sanasi notoʻgʻri',
   'Telegram-бот не подключён':

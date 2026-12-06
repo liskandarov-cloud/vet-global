@@ -72,6 +72,21 @@ export function OrderPayment({
     }
   };
 
+  // Ошибочную отметку можно снять в течение суток — срок проверяет сервер.
+  const unmarkPaid = async (p: PayTo) => {
+    if (!confirm(tt('Снять отметку об оплате? Покупатель получит уведомление, что оплата не подтверждена.', 'Toʻlov belgisini olib tashlaysizmi? Xaridorga toʻlov tasdiqlanmagani haqida xabar boradi.'))) return;
+    setBusy(p.sellerId);
+    try {
+      await api.delete(`/orders/${orderId}/transfer-paid`);
+      toast.success(tt('Отметка снята', 'Belgi olib tashlandi'));
+      onChanged();
+    } catch (e: any) {
+      toast.error(e?.response?.data?.message ?? tt('Ошибка', 'Xatolik'));
+    } finally {
+      setBusy(null);
+    }
+  };
+
   const allPaid = list.every((p) => p.paidAt);
 
   return (
@@ -130,6 +145,11 @@ export function OrderPayment({
               {mode === 'seller' && !p.paidAt && (
                 <button className="btn-primary !px-2.5 !py-1.5 text-xs" disabled={busy === p.sellerId} onClick={() => confirmPaid(p)}>
                   <CircleCheck size={14} /> {busy === p.sellerId ? '…' : tt('Оплата поступила', 'Toʻlov tushdi')}
+                </button>
+              )}
+              {mode === 'seller' && p.paidAt && (
+                <button className="btn-ghost !px-2.5 !py-1.5 text-xs text-ink-muted" disabled={busy === p.sellerId} onClick={() => unmarkPaid(p)}>
+                  {busy === p.sellerId ? '…' : tt('Снять отметку', 'Belgini olib tashlash')}
                 </button>
               )}
             </div>
