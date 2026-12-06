@@ -6,6 +6,7 @@
 import { PaymentProvider } from '@prisma/client';
 import { onlinePaymentMode, payProviders, PROVIDER_KEYS } from '../payments/payable';
 import { didoxMode } from '../didox/mode';
+import { errorAlertTarget } from '../common/filters/error-alert-target';
 
 export type IntegrationState = 'live' | 'demo' | 'off';
 
@@ -91,9 +92,10 @@ export function integrationsStatus(get: Get): IntegrationStatus[] {
     {
       key: 'alerts',
       title: 'Оповещения о сбоях',
-      state: byKeys('ERROR_WEBHOOK_URL'),
-      missing: lacking('ERROR_WEBHOOK_URL'),
-      how: 'URL вебхука: Telegram Bot API sendMessage (тогда ещё ERROR_WEBHOOK_CHAT_ID), Slack или Discord.',
+      // Без своего вебхука — чат команды тем же ботом (error-alert-target.ts).
+      state: errorAlertTarget(get) ? 'live' : 'off',
+      missing: errorAlertTarget(get) ? [] : lacking('ERROR_WEBHOOK_URL'),
+      how: 'Сбои 5xx уходят в Telegram-чат команды (TELEGRAM_BOT_TOKEN + TELEGRAM_ADMIN_CHAT_ID). Отдельный канал — URL вебхука в ERROR_WEBHOOK_URL: Telegram sendMessage (тогда ещё ERROR_WEBHOOK_CHAT_ID), Slack или Discord.',
     },
   ];
 }
