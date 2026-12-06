@@ -83,4 +83,64 @@ describe('оплата перечислением', () => {
     const bad = await req('/orders/reconciliation', { token: buyer });
     expect([bad.status, bad.body.message]).toEqual([400, 'Укажите контрагента и период']);
   });
+  // Сумма к оплате и документы должны совпадать с тем, что покупатель уже
+  // перечислил. Отказ к тому же откатывает саму отправку: раньше стоимость
+  // записывалась до проверки, и счёт брал из отправки новую доставку при
+  // прежней сумме заказа.
+  const shipCost = async (orderId: string) =>
+    Number((await req(`/orders/${orderId}/shipments`, { token: seller })).body.find((s: { sellerId: string }) => s.sellerId === sellerId)?.cost);
+  const newOrder = async () => {
+    const o = await req('/orders', { method: 'POST', token: buyer, body: { items: [{ productId, quantity: 2 }], paymentTerm: 'NET_TERMS', netTermDays: 30 } });
+    expect(o.status).toBe(201);
+    const sh = await req(`/orders/${o.body.id}/shipments`, { method: 'POST', token: seller, body: { method: 'COURIER', cost: 30000 } });
+    expect(sh.status).toBeLessThan(300);
+    return (await req(`/orders/${o.body.id}`, { token: buyer })).body as { id: string; total: number };
+  };
+
+  it('оплачено перечислением — доставку не поменять, отправка прежняя', async () => {
+    const order = await newOrder();
+    expect((await req(`/orders/${order.id}/transfer-paid`, { method: 'POST', token: seller, body: {} })).status).toBe(201);
+    const r = await req(`/orders/${order.id}/shipments`, { method: 'POST', token: seller, body: { method: 'COURIER', cost: 50000 } });
+    expect(r.status).toBe(400);
+    expect(r.body.message).toContain('покупатель уже оплатил вашу часть');
+    expect(await shipCost(order.id)).toBe(30000);
+    expect(Number((await req(`/orders/${order.id}`, { token: buyer })).body.total)).toBeCloseTo(Number(order.total), 2);
+  });
+
+  it('счёт скачан — отказ не оставляет новую стоимость в отправке', async () => {
+    const order = await newOrder();
+    const pdf = await fetch(`${BASE}/orders/${order.id}/invoice`, { headers: { Authorization: `Bearer ${buyer}` } });
+    expect(pdf.status).toBe(200);
+    const r = await req(`/orders/${order.id}/shipments`, { method: 'POST', token: seller, body: { method: 'COURIER', cost: 50000 } });
+    expect(r.status).toBe(400);
+    expect(await shipCost(order.id)).toBe(30000);
+    // Трек-номер без смены стоимости правится как прежде.
+    const track = await req(`/orders/${order.id}/shipments`, { method: 'POST', token: seller, body: { method: 'COURIER', cost: 30000, trackingNumber: 'TRK-1' } });
+    expect(track.status).toBeLessThan(300);
+  });
+
+  it('отмена оплаченной части — покупателю: вернёт поставщик на расчётный счёт', async () => {
+    const admin = await login('admin@vetglobal.com', ADMIN_PW);
+    const r2 = await req('/auth/register', {
+      method: 'POST',
+      body: { email: `transfer2-${stamp}@vg.test`, password: 'secret123', fullName: 'E2E', phone: '+998900000000', role: 'SELLER', company: `Transfer2 ${stamp}`, acceptTerms: true },
+    });
+    await req(`/admin/users/${r2.body.user.id}/verify`, { method: 'PATCH', token: admin, body: { isVerified: true } });
+    const categoryId = (await req('/categories')).body[0].id;
+    const p2 = (await req('/products', { method: 'POST', token: r2.body.token, body: { name: `Transfer probe 2 ${stamp}`, description: 'e2e', price: 500, categoryId } })).body.id;
+    await req('/offers', { method: 'POST', token: r2.body.token, body: { productId: p2, price: 500, inStock: true } });
+
+    const o = await req('/orders', { method: 'POST', token: buyer, body: { items: [{ productId, quantity: 1 }, { productId: p2, quantity: 1 }], paymentTerm: 'NET_TERMS', netTermDays: 30 } });
+    expect(o.status).toBe(201);
+    expect((await req(`/orders/${o.body.id}/transfer-paid`, { method: 'POST', token: seller, body: {} })).status).toBe(201);
+    expect((await req(`/orders/${o.body.id}/status`, { method: 'PATCH', token: seller, body: { status: 'CANCELLED' } })).status).toBe(200);
+
+    let body = '';
+    for (let i = 0; i < 30 && !body; i++) {
+      const items = ((await req('/notifications', { token: buyer })).body.items ?? []) as { body: string; url: string | null }[];
+      body = items.find((n) => n.url === `/orders/${o.body.id}` && n.body.includes('отменил'))?.body ?? '';
+      if (!body) await new Promise((res) => setTimeout(res, 200));
+    }
+    expect(body).toContain('поставщик вернёт эти деньги на ваш расчётный счёт');
+  });
 });

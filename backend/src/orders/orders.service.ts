@@ -9,6 +9,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import {
   ApprovalStatus,
+  OrderDocKind,
   OrderStatus,
   OrgRole,
   PaymentStatus,
@@ -727,7 +728,11 @@ export class OrdersService {
 
       const order = await tx.order.findUnique({
         where: { id: orderId },
-        include: { items: true, shipments: true, invoices: true, payments: true },
+        include: {
+          items: true, shipments: true, invoices: true, payments: true,
+          transferPayments: { where: { sellerId } },
+          documents: { where: { sellerId, kind: OrderDocKind.PAYMENT_ORDER }, select: { id: true } },
+        },
       });
       if (!order) throw new NotFoundException('Order not found');
       if (order.invoices.some((inv) => inv.sellerId === sellerId && inv.didoxStatus)) {
@@ -799,14 +804,25 @@ export class OrdersService {
           },
         });
       }
-      return { buyerId: order.buyerId, reduction: t.reduction, paid: order.payments.some((p) => p.status === PaymentStatus.PAID) };
+      return {
+        buyerId: order.buyerId,
+        reduction: t.reduction,
+        paid: order.payments.some((p) => p.status === PaymentStatus.PAID),
+        // Деньги за эту часть уже у продавца на счёте: вернуть их может только он.
+        paidToSeller: order.transferPayments.length > 0 || order.documents.length > 0,
+      };
     });
 
     if (result.buyerId) {
       const cut = fmt(result.reduction);
       void this.alerts.notify(result.buyerId, {
         title: tt(`Заказ #${shortId(orderId)}`, `Buyurtma #${shortId(orderId)}`),
-        body: result.paid
+        body: result.paidToSeller
+          ? tt(
+              `Поставщик отменил свою часть заказа, которую вы уже оплатили переводом. Сумма уменьшена на ${cut} сум — поставщик вернёт эти деньги на ваш расчётный счёт.`,
+              `Yetkazib beruvchi siz oʻtkazma orqali toʻlab boʻlgan qismini bekor qildi. Summa ${cut} soʻmga kamaydi — yetkazib beruvchi bu pulni hisob raqamingizga qaytaradi.`,
+            )
+          : result.paid
           ? tt(
               `Один из поставщиков отменил свою часть заказа. Сумма уменьшена на ${cut} сум — эти деньги вам вернут.`,
               `Yetkazib beruvchilardan biri buyurtmadagi oʻz qismini bekor qildi. Summa ${cut} soʻmga kamaydi — bu pul sizga qaytariladi.`,
@@ -861,9 +877,20 @@ export class OrdersService {
     void this.notifications.onOrderStatusChanged(id, status).catch(() => undefined);
     if (order.buyerId) {
       const st = statusText(status);
+      // Оплаченное перечислением лежит у продавца на счёте — покупатель должен
+      // знать, что возврат придёт от него, а не от площадки.
+      const paidToSeller =
+        status === OrderStatus.CANCELLED &&
+        ((await this.prisma.transferPayment.count({ where: { orderId: id } })) > 0 ||
+          (await this.prisma.orderDocument.count({ where: { orderId: id, kind: OrderDocKind.PAYMENT_ORDER } })) > 0);
       void this.alerts.notify(order.buyerId, {
         title: tt(`Заказ #${shortId(id)}`, `Buyurtma #${shortId(id)}`),
-        body: tt(`Статус изменён: ${st.ru}`, `Holat oʻzgardi: ${st.uz}`),
+        body: paidToSeller
+          ? tt(
+              `Статус изменён: ${st.ru}. Оплату перечислением поставщик вернёт на ваш расчётный счёт.`,
+              `Holat oʻzgardi: ${st.uz}. Oʻtkazma orqali toʻlovni yetkazib beruvchi hisob raqamingizga qaytaradi.`,
+            )
+          : tt(`Статус изменён: ${st.ru}`, `Holat oʻzgardi: ${st.uz}`),
         url: `/orders/${id}`,
       });
     }
