@@ -188,7 +188,9 @@ export const UZ_MESSAGES: Record<string, string> = {
   'Стоимость доставки нельзя изменить: заказ уже оплачен. Сумма к оплате осталась бы прежней, а документы разошлись бы с платежом.':
     'Yetkazib berish narxini oʻzgartirib boʻlmaydi: buyurtma allaqachon toʻlangan. Toʻlov summasi oʻzgarmay qolar, hujjatlar esa toʻlov bilan mos kelmay qolardi.',
   'Стоимость доставки нельзя изменить: по заказу выставлен счёт. Сумма к оплате осталась бы прежней, а документы разошлись бы с платежом.':
-    'Yetkazib berish narxini oʻzgartirib boʻlmaydi: buyurtma boʻyicha hisob-faktura chiqarilgan. Toʻlov summasi oʻzgarmay qolar, hujjatlar esa toʻlov bilan mos kelmay qolardi.',
+    'Yetkazib berish narxini oʻzgartirib boʻlmaydi: buyurtma boʻyicha toʻlov hisobi chiqarilgan. Toʻlov summasi oʻzgarmay qolar, hujjatlar esa toʻlov bilan mos kelmay qolardi.',
+  'Стоимость доставки нельзя изменить: покупатель уже оплатил вашу часть по счёту. Сумма к оплате осталась бы прежней, а документы разошлись бы с платежом.':
+    'Yetkazib berish narxini oʻzgartirib boʻlmaydi: xaridor sizning qismingizni hisob boʻyicha toʻlab boʻlgan. Toʻlov summasi oʻzgarmay qolar, hujjatlar esa toʻlov bilan mos kelmay qolardi.',
   'Счёт-фактура уже отправляется — обновите страницу через минуту':
     'Hisob-faktura allaqachon yuborilmoqda — bir daqiqadan soʻng sahifani yangilang',
   'Счёт-фактура по вашей части уже отправлена в ЭДО — сначала отзовите её':

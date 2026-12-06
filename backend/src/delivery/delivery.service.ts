@@ -1,5 +1,5 @@
 import { ForbiddenException, Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import { DeliveryMethod, ShipmentStatus, UserRole, PaymentStatus, PaymentTerm } from '@prisma/client';
+import { DeliveryMethod, OrderDocKind, Prisma, ShipmentStatus, UserRole, PaymentStatus, PaymentTerm } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AuthUser } from '../common/decorators/current-user.decorator';
 import { SmsService } from '../sms/sms.service';
@@ -49,13 +49,18 @@ export class DeliveryService {
       trackingNumber: dto.trackingNumber,
       estimatedDate: dto.estimatedDate ? new Date(dto.estimatedDate) : undefined,
     };
-    const shipment = await this.prisma.shipment.upsert({
-      where: { orderId_sellerId: { orderId, sellerId } },
-      update: data,
-      create: { orderId, sellerId, ...data },
+    // Одной транзакцией: если сумму менять уже нельзя, отправка не должна
+    // остаться записанной с новой стоимостью — иначе счёт, который берёт
+    // доставку из отправки, разошёлся бы с суммой заказа.
+    const shipment = await this.prisma.$transaction(async (tx) => {
+      const sh = await tx.shipment.upsert({
+        where: { orderId_sellerId: { orderId, sellerId } },
+        update: data,
+        create: { orderId, sellerId, ...data },
+      });
+      await this.syncOrderTotal(tx, orderId, sellerId);
+      return sh;
     });
-
-    await this.syncOrderTotal(orderId);
     return this.serialize(shipment);
   }
 
@@ -105,8 +110,8 @@ export class DeliveryService {
   //
   // Прочие поля отправки (трек-номер, перевозчик) правятся свободно — проверка
   // срабатывает лишь когда меняется именно сумма.
-  private async syncOrderTotal(orderId: string) {
-    const order = await this.prisma.order.findUnique({
+  private async syncOrderTotal(tx: Prisma.TransactionClient, orderId: string, sellerId: string) {
+    const order = await tx.order.findUnique({
       where: { id: orderId },
       select: {
         subtotal: true,
@@ -118,6 +123,10 @@ export class DeliveryService {
         creditReleasedAt: true,
         invoices: { select: { id: true } },
         payments: { where: { status: PaymentStatus.PAID }, select: { id: true } },
+        // Оплата перечислением — по части этого продавца: отмеченная им или
+        // платёжка покупателя. Остальные части по-прежнему можно менять.
+        transferPayments: { where: { sellerId }, select: { id: true } },
+        documents: { where: { sellerId, kind: OrderDocKind.PAYMENT_ORDER }, select: { id: true } },
         // Расчёт, сделанный при оформлении: он определяет, чью отправку ещё
         // нужно прибавить, а чья стоимость уже включена в сумму.
         deliveryQuote: true,
@@ -136,11 +145,16 @@ export class DeliveryService {
       // Сумма не изменилась, но стоимость доставки могла: её держим в актуальном
       // виде отдельно, на неё смотрят счёт и отчёты.
       if (deliveryCost !== Number(order.deliveryCost)) {
-        await this.prisma.order.update({ where: { id: orderId }, data: { deliveryCost } });
+        await tx.order.update({ where: { id: orderId }, data: { deliveryCost } });
       }
       return;
     }
 
+    if (order.transferPayments.length || order.documents.length) {
+      throw new BadRequestException(
+        'Стоимость доставки нельзя изменить: покупатель уже оплатил вашу часть по счёту. Сумма к оплате осталась бы прежней, а документы разошлись бы с платежом.',
+      );
+    }
     if (order.payments.length || order.invoices.length) {
       // Две полные фразы, а не одна с подстановкой: подставленный кусок не
       // переводился бы вместе с остальным (common/i18n/uz-messages.ts).
@@ -161,12 +175,8 @@ export class DeliveryService {
     // было занято.
     const delta = next - Number(order.total);
     const reserved = !!order.buyerId && order.paymentTerm !== PaymentTerm.PREPAY && !order.creditReleasedAt;
-    await this.prisma.$transaction([
-      this.prisma.order.update({ where: { id: orderId }, data: { total: next, deliveryCost } }),
-      ...(reserved && delta
-        ? [this.prisma.user.update({ where: { id: order.buyerId! }, data: { creditUsed: { increment: delta } } })]
-        : []),
-    ]);
+    await tx.order.update({ where: { id: orderId }, data: { total: next, deliveryCost } });
+    if (reserved && delta) await tx.user.update({ where: { id: order.buyerId! }, data: { creditUsed: { increment: delta } } });
   }
 
   // Чью отправку правит вызывающий.
