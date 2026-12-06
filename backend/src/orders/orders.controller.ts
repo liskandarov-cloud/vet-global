@@ -134,6 +134,15 @@ export class OrdersController {
     return this.orders.markTransferPaid(id, user, paidAt);
   }
 
+  // Продавец снимает свою отметку об оплате (в течение суток).
+  @Delete(':id/transfer-paid')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.SELLER)
+  unmarkTransferPaid(@Param('id') id: string, @CurrentUser() user: AuthUser) {
+    return this.orders.unmarkTransferPaid(id, user);
+  }
+
   // Удаление заказа (только админ) — чистка тестовых/ошибочных заказов.
   @Audit('order.delete', 'Order')
   @Delete(':id')

@@ -1057,6 +1057,49 @@ export class OrdersService {
     return this.getOne(id, user);
   }
 
+  // Снять отметку об оплате — в течение суток, только свою. Кнопку «Оплата
+  // получена» в Telegram легко нажать не в том заказе, а отметка освобождает
+  // лимит отсрочки покупателя. Позже — через площадку: покупатель уже видел
+  // «оплата получена» и мог на это опереться.
+  async unmarkTransferPaid(id: string, user: AuthUser) {
+    const order = await this.prisma.order.findUnique({ where: { id }, include: { items: true, transferPayments: true, payments: true } });
+    if (!order) throw new NotFoundException('Заказ не найден');
+    if (!order.items.some((it) => it.sellerId === user.id)) throw new ForbiddenException('Not authorized for this order');
+    const mine = order.transferPayments.find((t) => t.sellerId === user.id);
+    if (!mine) throw new BadRequestException('Оплата не отмечена');
+    if (order.status === OrderStatus.CANCELLED) throw new BadRequestException('Заказ отменён — отметку об оплате снять нельзя');
+    if (Date.now() - mine.createdAt.getTime() > 86_400_000) {
+      throw new BadRequestException('Отметку об оплате можно снять в течение суток — дальше напишите в поддержку площадки');
+    }
+
+    await this.prisma.$transaction(async (tx) => {
+      const del = await tx.transferPayment.deleteMany({ where: { id: mine.id } });
+      if (!del.count) throw new ConflictException('Отметка уже снята — обновите страницу');
+      // Лимит освобождают только оплата (все части или онлайн) и отмена. Отмены
+      // и онлайн-оплаты здесь нет — значит, его освободили отметки, и без этой
+      // заказ снова не оплачен: долг возвращается в лимит.
+      const onlinePaid = order.payments.some((p) => p.status === PaymentStatus.PAID);
+      if (order.buyerId && order.paymentTerm !== PaymentTerm.PREPAY && !onlinePaid) {
+        const back = await tx.order.updateMany({ where: { id, creditReleasedAt: { not: null } }, data: { creditReleasedAt: null } });
+        if (back.count) await tx.user.update({ where: { id: order.buyerId }, data: { creditUsed: { increment: Number(order.total) } } });
+      }
+    });
+
+    if (order.buyerId) {
+      const seller = await this.prisma.user.findUnique({ where: { id: user.id }, select: { company: true, fullName: true } });
+      const who = seller?.company || seller?.fullName || '';
+      void this.alerts.notify(order.buyerId, {
+        title: tt(`Заказ #${shortId(id)}: оплата не подтверждена`, `#${shortId(id)} buyurtma: toʻlov tasdiqlanmadi`),
+        body: tt(
+          `${who} снял отметку о поступлении оплаты — деньги на его счёт не пришли или отметка стояла по ошибке. Проверьте платёж.`,
+          `${who} toʻlov tushgani haqidagi belgini olib tashladi — pul uning hisobiga kelmagan yoki belgi xato qoʻyilgan. Toʻlovni tekshiring.`,
+        ),
+        url: `/orders/${id}`,
+      });
+    }
+    return this.getOne(id, user);
+  }
+
   async invoicePdf(
     id: string,
     user: AuthUser,
