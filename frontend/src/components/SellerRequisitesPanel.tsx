@@ -98,7 +98,7 @@ export function RequisitesReminder({ onOpen }: { onOpen: () => void }) {
   }, []);
   if (!missing) return null;
   return (
-    <div className="mb-4 flex flex-wrap items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm dark:border-amber-900/50 dark:bg-amber-950/30">
+    <div className="mb-4 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm dark:border-amber-900/50 dark:bg-amber-950/30">
       <AlertTriangle size={20} className="mt-0.5 shrink-0 text-amber-600" />
       <div className="min-w-0 flex-1">
         <div className="font-semibold">{tt('Реквизиты не заполнены', 'Rekvizitlar toʻldirilmagan')}</div>
@@ -108,8 +108,8 @@ export function RequisitesReminder({ onOpen }: { onOpen: () => void }) {
             'Xaridorlar hisob raqamingizga oʻtkazma orqali toʻlaydi. STIR, h/r va MFO boʻlmasa, toʻlov hisobi shakllanmaydi va buyurtmani toʻlab boʻlmaydi.',
           )}
         </p>
+        <button className="btn-primary mt-3 !py-2 text-sm" onClick={onOpen}>{tt('Заполнить реквизиты', 'Rekvizitlarni toʻldirish')}</button>
       </div>
-      <button className="btn-primary !py-2 text-sm" onClick={onOpen}>{tt('Заполнить реквизиты', 'Rekvizitlarni toʻldirish')}</button>
     </div>
   );
 }
