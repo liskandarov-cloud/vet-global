@@ -6,7 +6,7 @@ import { Building2, UserPlus, Trash2, CheckCircle2, XCircle, ShieldCheck } from 
 import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/store';
-import { formatMoney } from '@/lib/utils';
+import { formatMoney, ruPlural } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
 
 const ROLE_RU: Record<string, string> = { OWNER: 'Владелец', MANAGER: 'Менеджер', PURCHASER: 'Закупщик' };
@@ -189,7 +189,7 @@ function OrgManage({ data, approvals, reload }: { data: OrgData; approvals: any[
                 <div key={a.id} className="card flex items-center justify-between p-4">
                   <div>
                     <div className="font-medium">{a.buyerName} · {formatMoney(a.total)}</div>
-                    <div className="text-xs text-ink-subtle">{a.itemsCount} {tt('позиций', 'pozitsiya')} · {new Date(a.createdAt).toLocaleDateString('ru-RU')}</div>
+                    <div className="text-xs text-ink-subtle">{a.itemsCount} {tt(ruPlural(a.itemsCount, 'позиция', 'позиции', 'позиций'), 'pozitsiya')} · {new Date(a.createdAt).toLocaleDateString('ru-RU')}</div>
                     {(a.items ?? []).length > 0 && (
                       <div className="mt-1 text-xs text-ink-muted">{a.items.map((it: any) => `${it.productName} × ${it.quantity}`).join(', ')}</div>
                     )}

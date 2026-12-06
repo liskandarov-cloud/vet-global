@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { Product } from '@/lib/types';
 import { cartKey, useCart, useFavorites, useAuth, useHydrated } from '@/lib/store';
 import { useI18n } from '@/lib/i18n';
-import { formatMoney } from '@/lib/utils';
+import { formatMoney, ruPlural } from '@/lib/utils';
 import { latin } from '@/lib/product-facts';
 import { applyPromotion } from '@/lib/pricing';
 
@@ -125,7 +125,7 @@ export function ProductCard({ product }: { product: Product }) {
               </div>
             )}
             {product.offersCount && product.offersCount > 1 ? (
-              <div className="text-xs font-medium text-teal-700">{product.offersCount} {tt('предложений', 'taklif')}</div>
+              <div className="text-xs font-medium text-teal-700">{product.offersCount} {tt(ruPlural(product.offersCount, 'предложение', 'предложения', 'предложений'), 'taklif')}</div>
             ) : (
               <div className="text-xs text-ink-subtle">{t('product.minOrder')}: {minOrder}</div>
             )}

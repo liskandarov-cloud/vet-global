@@ -8,6 +8,7 @@ import { api } from '@/lib/api';
 import { useAuth } from '@/lib/store';
 import { latin } from '@/lib/product-facts';
 import { useI18n } from '@/lib/i18n';
+import { ruPlural } from '@/lib/utils';
 
 interface Brand {
   id: string;
@@ -65,7 +66,7 @@ export default function BrandsPage() {
               <div className="mt-3 font-heading text-lg font-bold">{lang === 'uz' ? latin(b.name) : b.name}</div>
               {(lang === 'uz' ? b.descriptionUz : b.description) && <p className="mt-1 line-clamp-2 text-sm text-ink-muted">{lang === 'uz' ? b.descriptionUz : b.description}</p>}
               <div className="mt-3 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1 text-xs text-ink-subtle"><Package size={13} /> {b.productCount} {tt('товаров', 'mahsulot')}</span>
+                <span className="inline-flex items-center gap-1 text-xs text-ink-subtle"><Package size={13} /> {b.productCount} {tt(ruPlural(b.productCount, 'товар', 'товара', 'товаров'), 'mahsulot')}</span>
                 {isAdmin && (
                   <button
                     onClick={(e) => toggleSponsor(e, b)}

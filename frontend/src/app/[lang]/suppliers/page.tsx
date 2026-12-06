@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ShieldCheck, Star, Package } from 'lucide-react';
 import { api } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
+import { ruPlural } from '@/lib/utils';
 
 interface Seller {
   id: string;
@@ -56,7 +57,7 @@ export default function SuppliersPage() {
               {s.description && <p className="mt-3 line-clamp-2 text-sm text-ink-muted">{s.description}</p>}
               <div className="mt-4 flex gap-4 text-sm text-ink-muted">
                 <span className="flex items-center gap-1"><Star size={14} className="fill-amber-400 text-amber-400" />{s.rating.toFixed(1)}</span>
-                <span className="flex items-center gap-1"><Package size={14} />{s.productsCount} {tt('товаров', 'mahsulot')}</span>
+                <span className="flex items-center gap-1"><Package size={14} />{s.productsCount} {tt(ruPlural(s.productsCount, 'товар', 'товара', 'товаров'), 'mahsulot')}</span>
               </div>
             </Link>
           ))}
