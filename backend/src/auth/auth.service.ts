@@ -47,6 +47,12 @@ export class AuthService {
       bankAccount: u.bankAccount ?? null,
       bankMfo: u.bankMfo ?? null,
       vatPayer: !!u.vatPayer,
+      // Витрина продавца — тоже отсюда: публичная карточка (/sellers/:id)
+      // непроверенному продавцу отвечает 404, и форма витрины открывалась
+      // пустой — сохранение затирало описание и логотип.
+      description: u.description ?? null,
+      descriptionUz: u.descriptionUz ?? null,
+      logoUrl: u.logoUrl ?? null,
     };
   }
 

@@ -33,9 +33,7 @@ export function ProfilePanel({ role }: { role: 'BUYER' | 'SELLER' }) {
     api.get('/auth/me').then((r) => {
       setMe(r.data);
       setForm({ fullName: r.data.fullName ?? '', phone: r.data.phone ?? '', company: r.data.company ?? '', inn: r.data.inn ?? '' });
-      if (role === 'SELLER') {
-        api.get(`/sellers/${r.data.id}`).then((s) => setShop({ description: s.data.description ?? '', descriptionUz: s.data.descriptionUz ?? '', logoUrl: s.data.logoUrl ?? '' })).catch(() => {});
-      }
+      if (role === 'SELLER') setShop({ description: r.data.description ?? '', descriptionUz: r.data.descriptionUz ?? '', logoUrl: r.data.logoUrl ?? '' });
     }).catch(() => {});
     if (role === 'SELLER') api.get('/sellers/me/documents').then((r) => setDocs(r.data)).catch(() => {});
   };

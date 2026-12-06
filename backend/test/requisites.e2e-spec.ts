@@ -64,6 +64,15 @@ describe('реквизиты продавца', () => {
     expect([me.inn, me.bankAccount, me.bankMfo]).toEqual(['305123456', '20208000900123456001', '01088']);
   });
 
+  it('витрина непроверенного продавца — из /auth/me, а не из публичной карточки', async () => {
+    // Смена ИНН в прошлом тесте сняла проверку: публичная карточка теперь 404.
+    const me0 = (await req('/auth/me', { token: seller })).body;
+    expect((await req(`/sellers/${me0.id}`)).status).toBe(404);
+    expect((await req('/users/me', { method: 'PATCH', token: seller, body: { description: 'Оптовые поставки', logoUrl: '' } })).status).toBe(200);
+    const me = (await req('/auth/me', { token: seller })).body;
+    expect([me.description, me.inn]).toEqual(['Оптовые поставки', '305123456']);
+  });
+
   it('контрагент покупателя: ИНН проверяется', async () => {
     const buyer = await login('buyer@vetglobal.com', 'buyer123');
     const bad = await req('/users/me/counterparties', { method: 'POST', token: buyer, body: { name: `Bad ${stamp}`, inn: '12345' } });
