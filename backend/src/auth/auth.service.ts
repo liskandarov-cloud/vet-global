@@ -38,6 +38,15 @@ export class AuthService {
       role: u.role,
       isVerified: u.isVerified,
       vetPointsBalance: Number(u.vetPointsBalance ?? 0),
+      // Свои реквизиты — самому пользователю: формы профиля и реквизитов
+      // заполняются отсюда. Без них формы открывались пустыми, и сохранение
+      // (даже смена телефона) затирало ИНН и счёт пустой строкой, а у
+      // проверенного продавца снимало проверку — смена ИНН (common/reverify.ts).
+      inn: u.inn ?? null,
+      bankName: u.bankName ?? null,
+      bankAccount: u.bankAccount ?? null,
+      bankMfo: u.bankMfo ?? null,
+      vatPayer: !!u.vatPayer,
     };
   }
 
