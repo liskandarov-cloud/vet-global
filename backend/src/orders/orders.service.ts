@@ -514,6 +514,8 @@ export class OrdersService {
           },
     );
 
+    void this.remindRequisites(order.id, sellerIds).catch(() => undefined);
+
     // Push согласующим, если заказ ушёл на согласование.
     if (orgId && approvalStatus === ApprovalStatus.PENDING) {
       void this.prisma.orgMembership
@@ -818,6 +820,36 @@ export class OrdersService {
         url: `/orders/${orderId}`,
       });
     }
+  }
+
+  // Продавец без банковских реквизитов: покупатель платит переводом на его
+  // счёт, и без ИНН, р/с и МФО счёт на оплату не сформируется. Продавцу —
+  // ссылка сразу на вкладку реквизитов, команде площадки — кого дожать.
+  private async remindRequisites(orderId: string, sellerIds: string[]) {
+    const empty = (f: 'inn' | 'bankAccount' | 'bankMfo') => [{ [f]: null }, { [f]: '' }];
+    const missing = await this.prisma.user.findMany({
+      where: { id: { in: sellerIds }, OR: [...empty('inn'), ...empty('bankAccount'), ...empty('bankMfo')] },
+      select: { id: true, company: true, fullName: true },
+    });
+    if (!missing.length) return;
+    const no = shortId(orderId);
+    await this.alerts.notifyMany(
+      missing.map((s) => s.id),
+      {
+        title: tt(`Заказ #${no}: заполните реквизиты`, `#${no} buyurtma: rekvizitlarni toʻldiring`),
+        body: tt(
+          'Покупатель платит переводом на ваш расчётный счёт. Без ИНН, р/с и МФО счёт на оплату не сформируется и заказ не оплатить.',
+          'Xaridor hisob raqamingizga oʻtkazma orqali toʻlaydi. STIR, h/r va MFO boʻlmasa, toʻlov hisobi shakllanmaydi va buyurtmani toʻlab boʻlmaydi.',
+        ),
+        url: '/seller?tab=requisites',
+      },
+    );
+    const names = missing.map((s) => s.company || s.fullName).join(', ');
+    await this.alerts.notifyAdmins({
+      title: tt(`Заказ #${no}: у продавца нет реквизитов`, `#${no} buyurtma: sotuvchida rekvizitlar yoʻq`),
+      body: tt(`${names} — покупатель не сможет оплатить, пока реквизиты не заполнены.`, `${names} — rekvizitlar toʻldirilmaguncha xaridor toʻlay olmaydi.`),
+      url: `/orders/${orderId}`,
+    });
   }
 
   // Последствия смены статуса заказа: возврат занятого при отмене, баллы за

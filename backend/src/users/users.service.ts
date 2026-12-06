@@ -5,6 +5,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { StorageService } from '../storage/storage.service';
 import { sellerIdentityChanged } from '../common/reverify';
 import { ChangePasswordDto, CounterpartyDto, SellerDocumentDto, UpdateProfileDto } from './dto/user.dto';
+import { cleanRequisites, requisitesError } from './requisites';
 import { anonymizedProfile, deletionBlocker } from './account-deletion';
 import { randomBytes } from 'crypto';
 import { AuthUser } from '../common/decorators/current-user.decorator';
@@ -22,7 +23,10 @@ export class UsersService {
   ) {}
 
   // ── Profile ──
-  async updateProfile(userId: string, dto: UpdateProfileDto) {
+  async updateProfile(userId: string, input: UpdateProfileDto) {
+    const dto = cleanRequisites(input);
+    const bad = requisitesError(dto);
+    if (bad) throw new BadRequestException(bad);
     const prev = await this.prisma.user.findUnique({ where: { id: userId }, select: { role: true, isVerified: true, company: true, inn: true } });
     // Проверенный продавец, сменивший название или ИНН, проходит проверку
     // заново: администратор проверял другую компанию.
@@ -136,14 +140,20 @@ export class UsersService {
     });
   }
 
-  async addCounterparty(userId: string, dto: CounterpartyDto) {
+  async addCounterparty(userId: string, input: CounterpartyDto) {
+    const dto = cleanRequisites(input);
+    const bad = requisitesError(dto);
+    if (bad) throw new BadRequestException(bad);
     if (dto.isDefault) {
       await this.prisma.counterparty.updateMany({ where: { userId }, data: { isDefault: false } });
     }
     return this.prisma.counterparty.create({ data: { ...dto, userId } });
   }
 
-  async updateCounterparty(userId: string, id: string, dto: CounterpartyDto) {
+  async updateCounterparty(userId: string, id: string, input: CounterpartyDto) {
+    const dto = cleanRequisites(input);
+    const bad = requisitesError(dto);
+    if (bad) throw new BadRequestException(bad);
     const cp = await this.prisma.counterparty.findUnique({ where: { id } });
     if (!cp || cp.userId !== userId) throw new NotFoundException('Counterparty not found');
     if (dto.isDefault) {

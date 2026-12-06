@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import Link from 'next/link';
 import { toast } from 'sonner';
 import { Check, CircleCheck, Clock, Copy, FileText, Landmark, Paperclip } from 'lucide-react';
 import { api } from '@/lib/api';
@@ -95,7 +96,10 @@ export function OrderPayment({
             {!p.requisitesComplete ? (
               <p className="px-3 py-3 text-sm text-amber-700 dark:text-amber-300">
                 {mode === 'seller'
-                  ? tt('Заполните банковские реквизиты (ИНН, р/с, МФО) в профиле — без них покупатель не сможет оплатить.', 'Profilda bank rekvizitlarini (STIR, h/r, MFO) toʻldiring — ularsiz xaridor toʻlay olmaydi.')
+                  ? <>
+                      {tt('Без банковских реквизитов (ИНН, р/с, МФО) покупатель не сможет оплатить.', 'Bank rekvizitlarisiz (STIR, h/r, MFO) xaridor toʻlay olmaydi.')}{' '}
+                      <Link href="/seller?tab=requisites" className="font-medium underline">{tt('Заполнить реквизиты', 'Rekvizitlarni toʻldirish')}</Link>
+                    </>
                   : tt('Продавец ещё не указал банковские реквизиты. Свяжитесь с ним — счёт для оплаты появится, когда он их заполнит.', 'Sotuvchi hali bank rekvizitlarini koʻrsatmagan. U bilan bogʻlaning — u toʻldirgach, toʻlov hisobi paydo boʻladi.')}
               </p>
             ) : (

@@ -6,6 +6,7 @@
 // документами и затем подменял их на любые другие.
 
 const norm = (v: unknown) => String(v ?? '').trim();
+const digits = (v: unknown) => String(v ?? '').replace(/\s+/g, '');
 
 // Сертификаты или регистрационный номер предложения поменялись.
 export function offerDocsChanged(
@@ -27,6 +28,8 @@ export function sellerIdentityChanged(
 ): boolean {
   return (
     (next.company !== undefined && norm(next.company) !== norm(prev.company)) ||
-    (next.inn !== undefined && norm(next.inn) !== norm(prev.inn))
+    // ИНН сохраняется без пробелов (users/requisites.ts) — «305 123 456» и
+    // «305123456» один и тот же ИНН, перепроверка из-за этого не нужна.
+    (next.inn !== undefined && digits(next.inn) !== digits(prev.inn))
   );
 }
