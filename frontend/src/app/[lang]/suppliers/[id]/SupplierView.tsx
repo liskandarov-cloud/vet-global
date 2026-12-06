@@ -9,6 +9,8 @@ import { Product } from '@/lib/types';
 import { ProductCard } from '@/components/ProductCard';
 import { useI18n } from '@/lib/i18n';
 
+const PAGE = 24;
+
 export interface Seller {
   id: string;
   company?: string;
@@ -29,12 +31,24 @@ export default function SupplierView({ initialSeller, initialProducts }: { initi
   const [seller, setSeller] = useState<Seller | null>(initialSeller ?? null);
   const [notFound, setNotFound] = useState(false);
   const [products, setProducts] = useState<Product[]>(initialProducts ?? []);
+  const [total, setTotal] = useState<number | null>(null);
+  const [loadingMore, setLoadingMore] = useState(false);
 
   useEffect(() => {
     if (!id) return;
     api.get(`/sellers/${id}`).then((r) => setSeller(r.data)).catch(() => setNotFound(true));
-    api.get('/products', { params: { sellerId: id, limit: 24 } }).then((r) => setProducts(r.data.products)).catch(() => {});
+    api.get('/products', { params: { sellerId: id, limit: PAGE } }).then((r) => { setProducts(r.data.products); setTotal(r.data.total); }).catch(() => {});
   }, [id]);
+
+  // Остальной ассортимент — по кнопке: в каталоге фильтра по поставщику нет,
+  // и без неё товары после первых 24 были недоступны со страницы поставщика.
+  const more = () => {
+    setLoadingMore(true);
+    api.get('/products', { params: { sellerId: id, limit: PAGE, skip: products.length } })
+      .then((r) => setProducts((ps) => [...ps, ...r.data.products.filter((p: Product) => !ps.some((x) => x.id === p.id))]))
+      .catch(() => {})
+      .finally(() => setLoadingMore(false));
+  };
 
   if (notFound) {
     return (
@@ -78,6 +92,13 @@ export default function SupplierView({ initialSeller, initialProducts }: { initi
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {products.map((p) => <ProductCard key={p.id} product={p} />)}
       </div>
+      {total != null && products.length < total && (
+        <div className="mt-6 text-center">
+          <button className="btn-secondary" disabled={loadingMore} onClick={more}>
+            {loadingMore ? '…' : `${tt('Показать ещё', 'Yana koʻrsatish')} (${total - products.length})`}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
