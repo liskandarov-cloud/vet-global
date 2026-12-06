@@ -70,7 +70,10 @@ function SellerContent() {
     api.get('/seller/stats').then((r) => setStats(r.data)).catch(() => {});
     api.get('/auth/me').then((me) => {
       setVerified(!!me.data.isVerified);
-      return api.get('/products', { params: { sellerId: me.data.id, limit: 100 } }).then((r) => setProducts(r.data.products));
+      // Все свои товары: счётчики, фильтры и проверка ИКПУ считаются по списку.
+      // При 100 оптовик с прайсом на сотни позиций видел только часть.
+      // shortcut: одним запросом, без постраничной загрузки — хватит до нескольких тысяч позиций.
+      return api.get('/products', { params: { sellerId: me.data.id, limit: 5000 } }).then((r) => setProducts(r.data.products));
     });
     api.get('/orders').then((r) => setOrders(r.data));
     api.get('/categories').then((r) => setCategories(r.data));
