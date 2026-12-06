@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { localizeErrorBody, wantsUz } from '../i18n/uz-messages';
+import { errorAlertTarget } from './error-alert-target';
 
 // Глобальный обработчик ошибок.
 //
@@ -15,16 +16,17 @@ import { localizeErrorBody, wantsUz } from '../i18n/uz-messages';
 // а в логах — простыня стека без контекста (кто, куда, с чем обращался). На
 // демо это значит «что-то упало» вместо «POST /orders от продавца X упал на
 // таком-то поле». Фильтр приводит ответ к единому виду, пишет структурную
-// строку в лог и — если задан ERROR_WEBHOOK_URL — шлёт оповещение о серверных
-// (5xx) ошибках. Внешних зависимостей нет: тяжёлый SDK на бесплатном Render
+// строку в лог и шлёт оповещение о серверных (5xx) ошибках — на
+// ERROR_WEBHOOK_URL или в Telegram-чат команды (error-alert-target.ts). Внешних зависимостей нет: тяжёлый SDK на бесплатном Render
 // разгонял бы каждый запрос (проверено на другом проекте), поэтому обычный fetch.
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
   private readonly logger = new Logger('Exceptions');
-  private readonly webhook = process.env.ERROR_WEBHOOK_URL;
-  // Не чаще одного оповещения в 10 секунд: крашлуп не должен заваливать канал.
+  private readonly target = errorAlertTarget((k) => process.env[k]);
+  // Не чаще одного оповещения в минуту: чат читают люди, крашлуп не должен
+  // его заваливать — подробности всё равно в логе.
   private lastAlert = 0;
-  private static readonly ALERT_THROTTLE_MS = 10_000;
+  private static readonly ALERT_THROTTLE_MS = 60_000;
 
   catch(exception: unknown, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
@@ -62,7 +64,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
   }
 
   private async alert(req: Request, status: number, exception: unknown, userId?: string) {
-    if (!this.webhook) return;
+    if (!this.target) return;
     const now = Date.now();
     if (now - this.lastAlert < AllExceptionsFilter.ALERT_THROTTLE_MS) return;
     this.lastAlert = now;
@@ -73,12 +75,12 @@ export class AllExceptionsFilter implements ExceptionFilter {
       `${userId ? `user ${userId}` : 'guest'}\n${msg}`.slice(0, 900);
 
     try {
-      const isTelegram = /api\.telegram\.org/.test(this.webhook);
-      const chatId = process.env.ERROR_WEBHOOK_CHAT_ID;
+      const { url, chatId } = this.target;
+      const isTelegram = /api\.telegram\.org/.test(url);
       // Telegram Bot API ждёт chat_id+text; прочие вебхуки (Slack/Discord) — {text}.
       const payload =
         isTelegram && chatId ? { chat_id: chatId, text } : { text };
-      await fetch(this.webhook, {
+      await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
