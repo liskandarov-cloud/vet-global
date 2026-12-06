@@ -7,7 +7,7 @@ import { localizeErrorBody, translateToUz, wantsUz } from './uz-messages';
 // в модулях, где сообщения собираются функциями (статусы заказа, оплата,
 // права в организации, ЭДО) и в константах входа.
 const SRC = join(__dirname, '../..');
-const HELPERS = ['orders/status.ts', 'payments/payable.ts', 'organizations/permissions.ts', 'didox/mode.ts'];
+const HELPERS = ['orders/status.ts', 'payments/payable.ts', 'organizations/permissions.ts', 'didox/mode.ts', 'users/requisites.ts'];
 const LIT = String.raw`(\`(?:[^\`\\]|\\.)*\`|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")`;
 const CYR = /[А-Яа-яЁё]/;
 

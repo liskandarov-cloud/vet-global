@@ -129,6 +129,12 @@ export const UZ_MESSAGES: Record<string, string> = {
     'Taklif topilmadi',
   'Пароль должен быть не короче 8 символов.':
     'Parol kamida 8 ta belgidan iborat boʻlishi kerak.',
+  'ИНН — 9 цифр (ПИНФЛ — 14 цифр)':
+    'STIR — 9 ta raqam (JShShIR — 14 ta raqam)',
+  'Расчётный счёт — 20 цифр':
+    'Hisob raqami — 20 ta raqam',
+  'МФО банка — 5 цифр':
+    'Bank MFO — 5 ta raqam',
   'Пароль неверен':
     'Parol notoʻgʻri',
   'По заказу несколько счетов — укажите продавца: ${candidates.map((inv) => inv.sellerId).join(\', \')}':

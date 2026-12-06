@@ -25,5 +25,7 @@ describe('повторная проверка после замены данны
     expect(sellerIdentityChanged(seller, { company: 'ООО «Другая»' })).toBe(true);
     expect(sellerIdentityChanged(seller, { company: ' ООО «Вет» ', inn: '301234567' })).toBe(false);
     expect(sellerIdentityChanged(seller, { bankAccount: '2020' } as any)).toBe(false);
+    // ИНН, введённый с пробелами, сохраняется без них — это тот же ИНН.
+    expect(sellerIdentityChanged({ company: 'А', inn: '301 234 567' }, { inn: '301234567' })).toBe(false);
   });
 });

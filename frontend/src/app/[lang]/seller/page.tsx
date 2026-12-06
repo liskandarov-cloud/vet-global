@@ -12,7 +12,7 @@ import { SellerContractsPanel } from '@/components/SellerContractsPanel';
 import { SellerTariffsPanel } from '@/components/SellerTariffsPanel';
 import { SellerImportPanel } from '@/components/SellerImportPanel';
 import { SellerBulkPhotos } from '@/components/SellerBulkPhotos';
-import { SellerRequisitesPanel } from '@/components/SellerRequisitesPanel';
+import { SellerRequisitesPanel, RequisitesReminder } from '@/components/SellerRequisitesPanel';
 import { CommissionBadge } from '@/components/CommissionBadge';
 import { ProfilePanel } from '@/components/ProfilePanel';
 import { TopProductsBar, WeeklyBars } from '@/components/Charts';
@@ -51,6 +51,13 @@ function SellerContent() {
     DELIVERED: tt('Доставлен', 'Yetkazilgan'), CANCELLED: tt('Отменён', 'Bekor qilingan'),
   };
   const [tab, setTab] = useState<'products' | 'import' | 'offers' | 'contracts' | 'tariffs' | 'orders' | 'leads' | 'promotions' | 'requisites' | 'profile'>('products');
+  // Ссылки из уведомлений ведут сразу на нужную вкладку (?tab=requisites).
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get('tab');
+    // Адрес доступен только в браузере — после гидратации, не при рендере.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (t === 'requisites' || t === 'orders') setTab(t);
+  }, []);
   const [stats, setStats] = useState<any>(null);
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<any[]>([]);
@@ -224,6 +231,7 @@ function SellerContent() {
         </div>
       )}
 
+      {tab !== 'requisites' && <RequisitesReminder onOpen={() => setTab('requisites')} />}
       <CommissionBadge />
 
       <div className="grid gap-4 sm:grid-cols-3">
