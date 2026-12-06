@@ -1,0 +1,61 @@
+# Новые и изменённые страницы — поисковикам по протоколу IndexNow (Яндекс,
+# Bing и другие участники; один запрос расходится всем).
+#
+# Search Console и Яндекс Вебмастер требуют аккаунта владельца сайта; IndexNow —
+# только ключ-файл в корне сайта (frontend/public/<ключ>.txt, ключ публичен по
+# устройству протокола). Google протокол не поддерживает — он берёт sitemap из
+# robots.txt.
+#
+# Раз в день — адреса, у которых lastmod в sitemap свежее двух суток: новые
+# статьи, товары, правки. Вручную можно отправить весь sitemap.
+
+name: IndexNow
+
+on:
+  schedule:
+    - cron: '40 5 * * *' # 10:40 по Ташкенту
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Отправить все адреса из sitemap'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HOST: vethub.uz
+      KEY: 55117e0b181e62b0943035a8d87a8ee7
+      ALL: ${{ inputs.all }}
+    steps:
+      - name: Отправить новые и изменённые страницы
+        run: |
+          curl -fsS "https://$HOST/sitemap.xml" -o sitemap.xml
+          python3 - <<'PY' > body.json
+          import json, os, re, datetime as dt
+          xml = open('sitemap.xml', encoding='utf-8').read()
+          since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2)
+          urls = []
+          for block in re.findall(r'<url>(.*?)</url>', xml, re.S):
+              loc = re.search(r'<loc>(.*?)</loc>', block)
+              mod = re.search(r'<lastmod>(.*?)</lastmod>', block)
+              if not loc:
+                  continue
+              fresh = mod and dt.datetime.fromisoformat(mod.group(1).replace('Z', '+00:00')) >= since
+              if os.environ.get('ALL') == 'true' or fresh:
+                  urls.append(loc.group(1))
+          print(json.dumps({'host': os.environ['HOST'], 'key': os.environ['KEY'], 'urlList': urls[:10000]}))
+          PY
+          n=$(python3 -c 'import json; print(len(json.load(open("body.json"))["urlList"]))')
+          echo "адресов к отправке: $n"
+          [ "$n" -gt 0 ] || exit 0
+          code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @body.json)
+          echo "ответ IndexNow: $code"; cat resp.txt; echo
+          # 200 — принято, 202 — принято, ключ ещё проверяется.
+          [ "$code" = 200 ] || [ "$code" = 202 ]
