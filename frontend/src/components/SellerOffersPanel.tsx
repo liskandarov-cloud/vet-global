@@ -37,7 +37,8 @@ const EMPTY = {
   productId: '',
   price: 0,
   inStock: true,
-  stockQty: 0,
+  // Пусто — остаток не отслеживается (как в карточке товара), а не «0 шт».
+  stockQty: '' as number | string,
   minOrder: 1,
   leadTimeDays: 3,
   netTermDays: 0,
@@ -68,7 +69,7 @@ export function SellerOffersPanel() {
       productId: o.productId,
       price: o.price,
       inStock: o.inStock,
-      stockQty: o.stockQty ?? 0,
+      stockQty: o.stockQty ?? '',
       minOrder: o.minOrder,
       leadTimeDays: o.leadTimeDays ?? 0,
       netTermDays: o.netTermDays ?? 0,
@@ -105,7 +106,9 @@ export function SellerOffersPanel() {
       productId: editing.productId,
       price: editing.onRequest ? 0 : Number(editing.price),
       inStock: editing.inStock,
-      stockQty: Number(editing.stockQty) || 0,
+      // Пустое поле раньше уходило нулём: своё предложение передаёт остаток
+      // карточке, и следующее сохранение карточки снимало товар в «под заказ».
+      stockQty: editing.stockQty === '' || editing.stockQty == null ? undefined : Number(editing.stockQty),
       minOrder: Number(editing.minOrder) || 1,
       leadTimeDays: Number(editing.leadTimeDays) || 0,
       netTermDays: Number(editing.netTermDays) || 0,
@@ -279,7 +282,7 @@ function OfferEditor({ editing, setEditing, productName, setProductName, onClose
               {tt('Цена по запросу', 'Narx soʻrov boʻyicha')}
             </label>
           </Field>
-          <Field label={tt('Остаток, шт', 'Qoldiq, dona')}><input className="input" type="number" value={editing.stockQty} onChange={(e) => set('stockQty', e.target.value)} /></Field>
+          <Field label={tt('Остаток, шт', 'Qoldiq, dona')}><input className="input" type="number" min={0} placeholder={tt('если ведёте учёт', 'agar hisob yuritilsa')} value={editing.stockQty ?? ''} onChange={(e) => set('stockQty', e.target.value)} /></Field>
           <Field label={tt('Мин. заказ', 'Min. buyurtma')}><input className="input" type="number" value={editing.minOrder} onChange={(e) => set('minOrder', e.target.value)} /></Field>
           <Field label={tt('Срок поставки, дн', 'Yetkazib berish muddati, kun')}><input className="input" type="number" value={editing.leadTimeDays} onChange={(e) => set('leadTimeDays', e.target.value)} /></Field>
           <Field label={tt('Отсрочка, дн (net)', 'Muddatli toʻlov, kun (net)')}><input className="input" type="number" value={editing.netTermDays} onChange={(e) => set('netTermDays', e.target.value)} /></Field>
