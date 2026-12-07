@@ -25,3 +25,15 @@ export function formatDate(iso: string | Date) {
   const p = (n: number) => String(n).padStart(2, '0');
   return `${p(d.getUTCDate())}.${p(d.getUTCMonth() + 1)}.${d.getUTCFullYear()}`;
 }
+
+// «1 товар», «3 товара», «23 товара», «44 товара», «11 товаров». Правило
+// арифметикой, а не Intl.PluralRules: как и с датами, сервер и браузер должны
+// дать одинаковый HTML.
+export function ruPlural(n: number, one: string, few: string, many: string) {
+  const d = Math.abs(n) % 100;
+  const u = d % 10;
+  if (d > 10 && d < 20) return many;
+  if (u === 1) return one;
+  if (u >= 2 && u <= 4) return few;
+  return many;
+}

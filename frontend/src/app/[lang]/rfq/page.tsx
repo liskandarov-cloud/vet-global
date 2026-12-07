@@ -8,6 +8,7 @@ import { api } from '@/lib/api';
 import { useAuth } from '@/lib/store';
 import { useI18n } from '@/lib/i18n';
 import { UNITS } from '@/lib/cities';
+import { ruPlural } from '@/lib/utils';
 
 const STATUS: Record<string, { label: string; cls: string }> = {
   OPEN: { label: 'Открыт', cls: 'bg-teal-50 text-teal-700' },
@@ -119,7 +120,7 @@ function BuyerRfq() {
               <Link key={r.id} href={`/rfq/${r.id}`} className="card card-hover flex items-center justify-between p-4">
                 <div>
                   <div className="font-medium">{r.title}</div>
-                  <div className="text-xs text-ink-subtle">{r.items?.length ?? 0} {tt('позиций', 'pozitsiya')} · {new Date(r.createdAt).toLocaleDateString('ru-RU')}</div>
+                  <div className="text-xs text-ink-subtle">{r.items?.length ?? 0} {tt(ruPlural(r.items?.length ?? 0, 'позиция', 'позиции', 'позиций'), 'pozitsiya')} · {new Date(r.createdAt).toLocaleDateString('ru-RU')}</div>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="inline-flex items-center gap-1 text-sm text-teal-700"><Gavel size={14} /> {r._count?.quotes ?? 0} {tt('котировок', 'kotirovka')}</span>
@@ -146,7 +147,7 @@ function SellerRfq() {
         <Link key={r.id} href={`/rfq/${r.id}`} className="card card-hover flex items-center justify-between p-4">
           <div>
             <div className="font-medium">{r.title}</div>
-            <div className="text-xs text-ink-subtle">{r.buyer?.company ?? r.buyer?.fullName} · {r.items?.length ?? 0} {tt('позиций', 'pozitsiya')}</div>
+            <div className="text-xs text-ink-subtle">{r.buyer?.company ?? r.buyer?.fullName} · {r.items?.length ?? 0} {tt(ruPlural(r.items?.length ?? 0, 'позиция', 'позиции', 'позиций'), 'pozitsiya')}</div>
           </div>
           <div className="flex items-center gap-2">
           {/* Список теперь включает и завершённые тендеры — показываем статус. */}

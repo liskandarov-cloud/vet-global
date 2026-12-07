@@ -8,6 +8,7 @@ import { api } from '@/lib/api';
 import { Product } from '@/lib/types';
 import { ProductCard } from '@/components/ProductCard';
 import { useI18n } from '@/lib/i18n';
+import { ruPlural } from '@/lib/utils';
 
 const PAGE = 24;
 
@@ -82,7 +83,7 @@ export default function SupplierView({ initialSeller, initialProducts }: { initi
         )}
         <div className="mt-4 flex gap-6 text-sm text-ink-muted">
           <span className="flex items-center gap-1"><Star size={15} className="fill-amber-400 text-amber-400" />{seller.rating.toFixed(1)} ({seller.reviewsCount})</span>
-          <span>{seller.productsCount} {tt('товаров', 'mahsulot')}</span>
+          <span>{seller.productsCount} {tt(ruPlural(seller.productsCount, 'товар', 'товара', 'товаров'), 'mahsulot')}</span>
           <span>{tt('С нами с', 'Biz bilan')} {new Date(seller.createdAt).toLocaleDateString('ru-RU')}</span>
         </div>
         </div>

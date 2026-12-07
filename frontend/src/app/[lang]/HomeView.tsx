@@ -11,7 +11,7 @@ import { useI18n } from '@/lib/i18n';
 import { Category, Product } from '@/lib/types';
 import { ProductCard } from '@/components/ProductCard';
 import { pickVariety } from '@/lib/home-picks';
-import { formatDate, formatMoney } from '@/lib/utils';
+import { formatDate, formatMoney, ruPlural } from '@/lib/utils';
 
 const HERO = 'https://images.unsplash.com/photo-1559056749-afb9dc6647ba?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000';
 
@@ -218,7 +218,7 @@ export default function HomeView({ initial }: { initial?: HomeData }) {
                   </div>
                   <div className="mt-1 flex gap-3 text-sm text-ink-subtle">
                     <span className="flex items-center gap-1"><Star size={13} className="fill-amber-400 text-amber-400" />{s.rating.toFixed(1)}</span>
-                    <span>{s.productsCount} {tt('товаров', 'mahsulot')}</span>
+                    <span>{s.productsCount} {tt(ruPlural(s.productsCount, 'товар', 'товара', 'товаров'), 'mahsulot')}</span>
                   </div>
                 </div>
               </Link>

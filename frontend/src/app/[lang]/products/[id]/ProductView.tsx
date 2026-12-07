@@ -29,7 +29,7 @@ import { useI18n } from '@/lib/i18n';
 import { cartKey, useCart, useAuth, useHydrated } from '@/lib/store';
 import { Product, Offer } from '@/lib/types';
 import { ProductCard } from '@/components/ProductCard';
-import { formatMoney } from '@/lib/utils';
+import { formatMoney, ruPlural } from '@/lib/utils';
 import { expiryInfo } from '@/lib/expiry';
 import { ANIMALS, hasCyrillic, latin, mergeFacts, splitDescription, unitUz } from '@/lib/product-facts';
 import { applyPromotion, effectiveUnitPrice, unitPriceForQty } from '@/lib/pricing';
@@ -285,7 +285,7 @@ export default function ProductView({ initial }: { initial?: Product | null }) {
           {product.rating > 0 && (
             <div className="mt-2 flex items-center gap-1 text-sm text-ink-muted">
               <Star size={15} className="fill-amber-400 text-amber-400" />
-              {product.rating.toFixed(1)} · {product.reviewsCount} {tt('отзывов', 'sharh')}
+              {product.rating.toFixed(1)} · {product.reviewsCount} {tt(ruPlural(product.reviewsCount, 'отзыв', 'отзыва', 'отзывов'), 'sharh')}
             </div>
           )}
 
