@@ -57,6 +57,9 @@ export default async function FaqPage(props: { params: Promise<{ lang: string }>
           ? 'Xaridorlar va yetkazib beruvchilarning eng koʻp beriladigan savollari.'
           : 'Самые частые вопросы покупателей и поставщиков.'}
       </p>
+      <Link href="/guide" className="mt-3 inline-block font-medium text-teal-700 hover:underline">
+        {i ? 'Skrinshotlar bilan bosqichma-bosqich qoʻllanma' : 'Пошаговая инструкция со скриншотами'} →
+      </Link>
       {section(i ? 'Xaridorlar uchun' : 'Покупателям', FAQ_BUYERS)}
       {section(i ? 'Yetkazib beruvchilar uchun' : 'Поставщикам', FAQ_SELLERS)}
       <div className="card mt-10 flex items-start gap-3 p-5">
