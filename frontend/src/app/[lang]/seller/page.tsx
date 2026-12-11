@@ -298,6 +298,7 @@ function SellerContent() {
                 <button className="btn-primary" onClick={() => setEditing({ ...EMPTY })}><Plus size={16} /> {tt('Добавить первый товар', 'Birinchi mahsulot')}</button>
                 <button className="btn-secondary" onClick={() => setTab('requisites')}>{tt('Реквизиты', 'Rekvizitlar')}</button>
                 <button className="btn-secondary" onClick={() => setTab('profile')}>{tt('Профиль и лицензия', 'Profil va litsenziya')}</button>
+                <Link href="/guide#seller" className="btn-ghost">{tt('Инструкция со скриншотами', 'Skrinshotli qoʻllanma')}</Link>
               </div>
             </div>
           )}

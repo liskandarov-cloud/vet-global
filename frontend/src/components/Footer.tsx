@@ -27,6 +27,7 @@ export function Footer() {
           <div className="mb-3 font-semibold">{tt('Информация', 'Maʼlumot')}</div>
           <ul className="space-y-2 text-sm text-ink-muted">
             <li><Link href="/blog" className="hover:text-teal-700">{tt('Блог', 'Blog')}</Link></li>
+            <li><Link href="/guide" className="hover:text-teal-700">{tt('Инструкция', 'Qoʻllanma')}</Link></li>
             <li><Link href="/faq" className="hover:text-teal-700">{tt('Вопросы и ответы', 'Savol-javoblar')}</Link></li>
             <li><Link href="/consult" className="hover:text-teal-700">{tt('Ветконсультация', 'Vet maslahat')}</Link></li>
             <li><Link href="/legal/terms" className="hover:text-teal-700">{tt('Публичная оферта', 'Ommaviy oferta')}</Link></li>

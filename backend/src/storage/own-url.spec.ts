@@ -12,6 +12,7 @@ const db: StorageLocation = { s3Enabled: false, publicUrl: '', bucket: '', apiBa
 describe('isOwnStorageUrl', () => {
   it('файл из нашего S3-бакета', () => {
     expect(isOwnStorageUrl(`${s3.publicUrl}/vetglobal/licenses/${ID}.pdf`, s3)).toBe(true);
+    expect(isOwnStorageUrl(`${s3.publicUrl}/vetglobal/order-docs/${ID}.pdf`, s3)).toBe(true);
     expect(isOwnStorageUrl(`${s3.publicUrl}/vetglobal/images/${ID}.jpg`, s3)).toBe(true);
   });
 
