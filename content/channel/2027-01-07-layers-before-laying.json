@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Vaksinalar · Вакцины",
+    "uz": "Tuxum qoʻyishdan oldin himoya",
+    "ru": "Защита несушек перед яйцекладкой"
+  },
+  "uz": "🥚 Tuxum beruvchi tovuqlar va ota-ona podasi\nVAvi NIEA — toʻrt valentli inaktivlangan: Nyukasl, infeksion bronxit, EDS-76 va H9 gripp; tuxum qoʻyish boshlanishidan 2–4 hafta oldin, boshiga 0,5 ml. VAvi ND(II+VII)+AI — II va VII genotipli Nyukasl hamda H9N2 gripp. AVIVAK-IBK+NB+SSYA-76 — bronxit, Nyukasl va tuxum qoʻyishning pasayish sindromi. VAvi emulsiyalari +2…+8 °C da saqlanadi, muzlatilmaydi.",
+  "ru": "🥚 Несушки и родительское стадо\nVAvi NIEA — четырёхвалентная инактивированная: Ньюкасл, инфекционный бронхит, ССЯ-76 и грипп H9; за 2–4 недели до начала яйцекладки, 0,5 мл на голову. VAvi ND(II+VII)+AI — Ньюкасл генотипов II и VII и грипп H9N2. АВИВАК-ИБК+НБ+ССЯ-76 — бронхит, Ньюкасл и синдром снижения яйценоскости. Эмульсии VAvi хранят при +2…+8 °C и не замораживают.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Katalog",
+      "url": "https://vethub.uz/uz/catalog?search=inaktiv"
+    },
+    {
+      "text": "🇷🇺 Каталог",
+      "url": "https://vethub.uz/catalog?search=%D0%B8%D0%BD%D0%B0%D0%BA%D1%82%D0%B8%D0%B2"
+    }
+  ]
+}

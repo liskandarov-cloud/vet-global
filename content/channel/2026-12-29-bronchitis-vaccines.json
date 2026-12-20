@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Vaksinalar · Вакцины",
+    "uz": "Infeksion bronxit: 10 ta vaksina",
+    "ru": "Инфекционный бронхит: 10 вакцин"
+  },
+  "uz": "💉 Tovuqlarning infeksion bronxiti: 10 ta vaksina\nH120 shtammi — VAvi IB1 (Massachusets serotipi), AVIVAK-IBK va Ornibron. Boshqa shtammlar — VAvi IB-H793 (793B-like variant shtammi), AVIVAK-IBK (A/91) va ikki valentli Ornibron H-120-D274. Nyukasl bilan birga — VAvi NI-HH1, AVIVAK-IBK+NB hamda inaktivlangan VAvi NIEA va AVIVAK-IBK+NB+SSYA-76. Qaysi shtammlarni birga qoʻllashni veterinar mutaxassis belgilaydi.",
+  "ru": "💉 Инфекционный бронхит кур: 10 вакцин\nШтамм H120 — VAvi IB1 (серотип Массачусетс), АВИВАК-ИБК и Орниброн. Другие штаммы — VAvi IB-H793 (вариантный 793B-like), АВИВАК-ИБК (A/91) и двухвалентный Орниброн Н-120-D274. Вместе с Ньюкаслом — VAvi NI-HH1, АВИВАК-ИБК+НБ и инактивированные VAvi NIEA и АВИВАК-ИБК+НБ+ССЯ-76. Какие штаммы сочетать, определяет ветеринарный специалист.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Katalog",
+      "url": "https://vethub.uz/uz/catalog?search=bronxit"
+    },
+    {
+      "text": "🇷🇺 Каталог",
+      "url": "https://vethub.uz/catalog?search=%D0%B1%D1%80%D0%BE%D0%BD%D1%85%D0%B8%D1%82"
+    }
+  ]
+}

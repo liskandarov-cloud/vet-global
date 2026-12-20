@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Bayram · Праздник",
+    "uz": "Yangi 2027-yil bilan!",
+    "ru": "С Новым 2027 годом!"
+  },
+  "uz": "🎄 Yangi 2027-yil bilan!\nVetHub bilan ishlayotgan fermalar, parrandachilik fabrikalari va yetkazib beruvchilarga rahmat. Sogʻlom podalar va barakali yil tilaymiz! Sayt va bot bayram kunlarida ham ishlaydi.",
+  "ru": "🎄 С Новым 2027 годом!\nСпасибо фермам, птицефабрикам и поставщикам, которые работают с VetHub. Желаем здоровых стад и удачного года! Сайт и бот работают и в праздники.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Katalog",
+      "url": "https://vethub.uz/uz/catalog"
+    },
+    {
+      "text": "🇷🇺 Каталог",
+      "url": "https://vethub.uz/catalog"
+    }
+  ]
+}
