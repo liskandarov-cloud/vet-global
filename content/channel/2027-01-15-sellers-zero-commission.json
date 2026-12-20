@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Yetkazib beruvchilarga · Поставщикам",
+    "uz": "Komissiya 0 %: ishga tushirish davri",
+    "ru": "Комиссия 0 % на период запуска"
+  },
+  "uz": "📦 Yetkazib beruvchilarga: komissiya 0 %\nIshga tushirish davrida VetHub da joylashtirish va savdo bepul — 12 % oʻrniga 0 % komissiya. Chegirma tugashi haqida kamida 30 kun oldin ogohlantiramiz. Roʻyxatdan oʻting, litsenziya va rekvizitlarni yuklang, narxnomani Excel dan yuklang — skrinshotli qoʻllanmada 11 qadam.",
+  "ru": "📦 Поставщикам: комиссия 0 %\nНа период запуска размещение и продажи на VetHub бесплатны — комиссия 0 % вместо 12 %. Об окончании скидки предупредим минимум за 30 дней. Зарегистрируйтесь, загрузите лицензию и реквизиты, прайс из Excel — 11 шагов в инструкции со скриншотами.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Qoʻllanma",
+      "url": "https://vethub.uz/uz/guide#seller"
+    },
+    {
+      "text": "🇷🇺 Инструкция",
+      "url": "https://vethub.uz/guide#seller"
+    }
+  ]
+}

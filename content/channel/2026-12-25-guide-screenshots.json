@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Qoʻllanma · Инструкция",
+    "uz": "Skrinshotli qoʻllanma: nimani bosish kerak",
+    "ru": "Инструкция со скриншотами: что нажимать"
+  },
+  "uz": "🧭 Skrinshotli qoʻllanma\nVetHub da nimani bosish kerak — bosqichma-bosqich. Xaridorga 10 qadam: roʻyxatdan oʻtish va rekvizitlardan hisob boʻyicha toʻlov va hujjatlarni olishgacha. Yetkazib beruvchiga 11 qadam: vitrina, litsenziya, rekvizitlar, Excel dan narxnoma, yetkazib berish narxi va buyurtmalar bilan ishlash. Har bir skrinshotda kerakli tugmalar raqamlangan.",
+  "ru": "🧭 Инструкция со скриншотами\nПошагово, что нажимать на VetHub. Покупателю 10 шагов: от регистрации и реквизитов до оплаты по счёту и получения документов. Поставщику 11 шагов: витрина, лицензия, реквизиты, прайс из Excel, стоимость доставки и работа с заказами. На каждом скриншоте нужные кнопки пронумерованы.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Qoʻllanma",
+      "url": "https://vethub.uz/uz/guide"
+    },
+    {
+      "text": "🇷🇺 Инструкция",
+      "url": "https://vethub.uz/guide"
+    }
+  ]
+}

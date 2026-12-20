@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Maslahat · Совет",
+    "uz": "Kasallik yoki modda boʻyicha qidiring",
+    "ru": "Ищите по болезни или веществу"
+  },
+  "uz": "🔍 Katalogda qanday qidirish kerak\nQidiruv nom, faol modda, ishlab chiqaruvchi va tavsif boʻyicha ishlaydi — rus va oʻzbek tillarida, lotin yoki kirill alifbosida. «Nyukasl» deb yozing — shu kasallikka qarshi barcha vaksinalar chiqadi, «tilozin» — shu moddali preparatlar. Filtrlar: kategoriya, ishlab chiqaruvchi, hayvon turi, faqat mavjudlari.",
+  "ru": "🔍 Как искать в каталоге\nПоиск идёт по названию, действующему веществу, производителю и описанию — на русском и узбекском, латиницей или кириллицей. Наберите «Ньюкасл» — найдутся все вакцины против этой болезни, «тилозин» — препараты с этим веществом. Фильтры: категория, производитель, вид животного, только в наличии.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Katalog",
+      "url": "https://vethub.uz/uz/catalog"
+    },
+    {
+      "text": "🇷🇺 Каталог",
+      "url": "https://vethub.uz/catalog"
+    }
+  ]
+}

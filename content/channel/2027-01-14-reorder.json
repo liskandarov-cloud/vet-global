@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Maslahat · Совет",
+    "uz": "Buyurtmani bir tugma bilan takrorlang",
+    "ru": "Повторите заказ одной кнопкой"
+  },
+  "uz": "🔁 Muntazam xaridlar — bir tugma bilan\nKabinetda («Mening buyurtmalarim») oʻtgan buyurtmani oching va «Buyurtmani takrorlash» tugmasini bosing: pozitsiyalar oʻsha yetkazib beruvchi bilan savatga qaytadi. Dolzarb narxlarni tekshiring, kerak boʻlsa miqdorni oʻzgartiring va rasmiylashtiring. Oxirgi buyurtmalar @vethubuz_bot dagi «Buyurtmalarim» boʻlimida ham bor.",
+  "ru": "🔁 Регулярные закупки — в одну кнопку\nОткройте прошлый заказ в кабинете («Мои заказы») и нажмите «Повторить заказ»: позиции вернутся в корзину с тем же поставщиком. Проверьте актуальные цены, при необходимости поправьте количество и оформите. Последние заказы есть и в боте @vethubuz_bot — раздел «Мои заказы».",
+  "buttons": [
+    {
+      "text": "🇺🇿 Kabinet",
+      "url": "https://vethub.uz/uz/dashboard"
+    },
+    {
+      "text": "🇷🇺 Кабинет",
+      "url": "https://vethub.uz/dashboard"
+    }
+  ]
+}

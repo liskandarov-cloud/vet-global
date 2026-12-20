@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Vaksinalar · Вакцины",
+    "uz": "Nyukasl kasalligi: katalogdagi vaksinalar",
+    "ru": "Болезнь Ньюкасла: вакцины в каталоге"
+  },
+  "uz": "💉 Nyukasl kasalligi: katalogda 9 ta vaksina\nTirik — La Sota shtammi (VAvi, AVIVAK-NB, Ornipest) va yumshoq Clone 30 (VAvi). Bronxit bilan kombinatsiyalangan tirik — VAvi NI-HH1 va AVIVAK-IBK+NB. Inaktivlangan — H9N2 grippli VAvi ND(II+VII)+AI va toʻrt valentli VAvi NIEA (tuxum beruvchi tovuqlar va ota-ona podasi uchun) hamda AVIVAK-IBK+NB+SSYA-76. Vaksinatsiya sxemasini veterinar shifokor tuzadi.",
+  "ru": "💉 Болезнь Ньюкасла: 9 вакцин в каталоге\nЖивые — штамм La Sota (VAvi, АВИВАК-НБ, Орнипест) и мягкий Clone 30 (VAvi). Комбинированные живые с бронхитом — VAvi NI-HH1 и АВИВАК-ИБК+НБ. Инактивированные — VAvi ND(II+VII)+AI с гриппом H9N2 и четырёхвалентная VAvi NIEA (для несушек и родительского стада), а также АВИВАК-ИБК+НБ+ССЯ-76. Схему вакцинации составляет ветеринарный врач.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Katalog",
+      "url": "https://vethub.uz/uz/catalog?search=Nyukasl"
+    },
+    {
+      "text": "🇷🇺 Каталог",
+      "url": "https://vethub.uz/catalog?search=%D0%9D%D1%8C%D1%8E%D0%BA%D0%B0%D1%81%D0%BB"
+    }
+  ]
+}

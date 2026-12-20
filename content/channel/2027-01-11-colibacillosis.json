@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Antibiotiklar · Антибиотики",
+    "uz": "Kolibakterioz va salmonellyoz",
+    "ru": "Колибактериоз и сальмонеллёз"
+  },
+  "uz": "💊 Kolibakterioz va salmonellyoz\nRespiroflor-O 300 — florfenikol 300 mg/ml: kolibakterioz, salmonellyoz, pasterellyoz, ornitobakterioz, stafilokokkoz; goʻshtga soʻyishgacha kutish muddati 2 kun. Exakon — enrofloksatsin + kolistin: kolibakterioz, salmonellyoz, surunkali respirator kasalliklar, enteritlar; kutish muddati 3 kun. Ichimlik suvi bilan beriladi. Faqat veterinar shifokor tayinlovi bilan.",
+  "ru": "💊 Колибактериоз и сальмонеллёз\nРеспирофлор-О 300 — флорфеникол 300 мг/мл: колибактериоз, сальмонеллёз, пастереллёз, орнитобактериоз, стафилококкоз; срок ожидания до убоя на мясо 2 суток. Эксакон — энрофлоксацин + колистин: колибактериоз, сальмонеллёз, хронические респираторные болезни, энтериты; срок ожидания 3 суток. Дают с питьевой водой. Только по назначению ветеринарного врача.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Katalog",
+      "url": "https://vethub.uz/uz/catalog?search=kolibakterioz"
+    },
+    {
+      "text": "🇷🇺 Каталог",
+      "url": "https://vethub.uz/catalog?search=%D0%BA%D0%BE%D0%BB%D0%B8%D0%B1%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%BE%D0%B7"
+    }
+  ]
+}

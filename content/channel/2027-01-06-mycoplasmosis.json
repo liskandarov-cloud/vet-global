@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Antibiotiklar · Антибиотики",
+    "uz": "Respirator mikoplazmoz: preparatlar",
+    "ru": "Респираторный микоплазмоз: препараты"
+  },
+  "uz": "💊 Parrandalarda respirator mikoplazmoz\nKatalogda koʻrsatmalarida mikoplazmoz bor uchta preparat: Tylobagum (tilozin, kukun), Tilmicoforce-O (tilmikozin, konsentrat) va Exakon (enrofloksatsin + kolistin). Goʻshtga soʻyishgacha kutish muddati — mos ravishda 8, 16 va 3 kun. Tuxumi oziq-ovqatga ishlatiladigan parrandaga qoʻllanmaydi. Faqat veterinar shifokor tayinlovi bilan.",
+  "ru": "💊 Респираторный микоплазмоз птицы\nВ каталоге три препарата, у которых микоплазмоз в показаниях: Тилобаг (тилозин, порошок), Тилмикофорс-О (тилмикозин, концентрат) и Эксакон (энрофлоксацин + колистин). Срок ожидания до убоя на мясо — 8, 16 и 3 суток соответственно. Птице, чьё яйцо идёт в пищу, не применяют. Только по назначению ветеринарного врача.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Katalog",
+      "url": "https://vethub.uz/uz/catalog?search=mikoplazm"
+    },
+    {
+      "text": "🇷🇺 Каталог",
+      "url": "https://vethub.uz/catalog?search=%D0%BC%D0%B8%D0%BA%D0%BE%D0%BF%D0%BB%D0%B0%D0%B7%D0%BC"
+    }
+  ]
+}

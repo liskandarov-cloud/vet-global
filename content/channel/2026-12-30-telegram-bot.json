@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Bot · Бот",
+    "uz": "@vethubuz_bot: katalog Telegram da",
+    "ru": "@vethubuz_bot: каталог в Telegram"
+  },
+  "uz": "🤖 VetHub katalogi Telegram da\n@vethubuz_bot botida: nomi yoki faol moddasi boʻyicha qidiruv, savat («Rasmiylashtirish» saytni shu mahsulotlar bilan ochadi), menejerga ariza va «Buyurtmalarim». Saytda akkauntni ulang (qoʻngʻiroqcha → «Telegramni ulash») — buyurtmalar haqidagi xabarlar botga keladi, saytga esa Telegram orqali kirish mumkin.",
+  "ru": "🤖 Каталог VetHub в Telegram\nВ боте @vethubuz_bot: поиск по названию или действующему веществу, корзина («Оформить» откроет сайт с этими товарами), заявка менеджеру и «Мои заказы». Подключите аккаунт на сайте (колокольчик → «Подключить Telegram») — уведомления о заказах будут приходить в бот, а на сайт можно входить через Telegram.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Botni ochish",
+      "url": "https://t.me/vethubuz_bot"
+    },
+    {
+      "text": "🇷🇺 Открыть бота",
+      "url": "https://t.me/vethubuz_bot"
+    }
+  ]
+}

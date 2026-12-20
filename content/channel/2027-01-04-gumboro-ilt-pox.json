@@ -1,0 +1,19 @@
+{
+  "cover": {
+    "tag": "Vaksinalar · Вакцины",
+    "uz": "Gamboro, laringotraxeit va chechak",
+    "ru": "Гамборо, ларинготрахеит и оспа"
+  },
+  "uz": "💉 Gamboro, laringotraxeit, parrandalar chechagi\nYuqumli bursal kasallik (Gamboro) — uchta tirik vaksina: VAvi IBD MB shtammi (oraliq plyus), Ornibur Intermediate Plus va AVIVAK-IBB (Winterfield 2512 shtammi). VAvi IBD da vaksinatsiya muddatlari onalik antitelolari darajasiga qarab belgilanadi. Laringotraxeitga qarshi — AVIVAK-ILT, parrandalar chechagiga qarshi — suyultiruvchili AVIVAK-OSPA.",
+  "ru": "💉 Гамборо, ларинготрахеит, оспа птиц\nИнфекционная бурсальная болезнь (Гамборо) — три живые вакцины: VAvi IBD штамм MB (промежуточный плюс), Орнибур Интермедиат Плюс и АВИВАК-ИББ (штамм Винтерфилд-2512). Для VAvi IBD сроки вакцинации определяют по уровню материнских антител. Против ларинготрахеита — АВИВАК-ИЛТ, против оспы птиц — АВИВАК-ОСПА с разбавителем.",
+  "buttons": [
+    {
+      "text": "🇺🇿 Vaksinalar",
+      "url": "https://vethub.uz/uz/catalog?category=vaccines"
+    },
+    {
+      "text": "🇷🇺 Вакцины",
+      "url": "https://vethub.uz/catalog?category=vaccines"
+    }
+  ]
+}
